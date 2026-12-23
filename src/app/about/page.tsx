@@ -1,3 +1,4 @@
+import { ProfileLinks } from "@/components/profile-links";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { profile, credentials, achievements } from "@/content/profile";
@@ -22,6 +23,7 @@ export default function About() {
           <Link className="text-link" href="/work/">
             Explore my projects <ArrowRight />
           </Link>
+          <ProfileLinks showKaggle />
         </div>
         <figure>
           <Image
@@ -67,6 +69,7 @@ export default function About() {
                     </a>
                     <span>
                       {c.issuer} · {c.date}
+                      {c.url.includes("linkedin.com/posts/") && " · LinkedIn post"}
                     </span>
                   </li>
                 ))}

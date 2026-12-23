@@ -5,7 +5,7 @@ export const tracks = [
     title: "AI & ML engineering",
     summary:
       "I work on search and review tools that let people inspect what a model used and correct what it missed.",
-    projects: ["samvidhan-ai", "medinote", "fake-news-detection"],
+    projects: ["samvidhan-ai", "appointment-attendance", "medinote"],
     skills: ["Retrieval", "FastAPI", "Python"],
     job: 0,
     certs: [0, 1],
@@ -17,7 +17,7 @@ export const tracks = [
     title: "Data analytics",
     summary:
       "I use SQL, forecasts and visual comparisons to show when the same headline number hides two different problems.",
-    projects: ["rural-healthcare", "solar-forecasting", "fake-news-detection"],
+    projects: ["zippto-night-owl", "rural-healthcare", "solar-forecasting"],
     skills: ["SQL", "Forecasting", "Python"],
     job: 1,
     certs: [1, 3],
@@ -29,7 +29,7 @@ export const tracks = [
     title: "Data engineering",
     summary:
       "I build repeatable paths from source documents and raw tables to searchable collections, reusable indicators and dashboards.",
-    projects: ["rural-healthcare", "ocr-studio", "samvidhan-ai"],
+    projects: ["rural-healthcare", "zippto-night-owl", "samvidhan-ai"],
     skills: ["SQL", "Python", "Retrieval"],
     job: 0,
     certs: [1, 0],
@@ -52,7 +52,7 @@ export const skills = [
     example:
       "Rank travel times across districts and reuse the same percentile in each dashboard view.",
     project: "rural-healthcare",
-    also: "samvidhan-ai",
+    also: "zippto-night-owl",
     job: 1,
     proof: "SQL on HackerRank",
     href: "https://www.hackerrank.com/profile/har-dik25",
@@ -106,6 +106,44 @@ export const details: Record<
     question: string;
   }
 > = {
+  "zippto-night-owl": {
+    revision: "b7803361daac5ebdfa65fdcc6fc69e0f894ca568",
+    date: "Dec 2026",
+    role: "India AI Open · Round 2",
+    problem:
+      "Would grocery customers order often enough after midnight to cover the cost of waiving a ₹25 delivery fee?",
+    method:
+      "I joined orders to the assignment list in DuckDB. That kept all 42,000 assigned users in the experiment, including those who never ordered. I then compared order frequency and contribution margin across the two groups over eight weeks.",
+    contribution: {
+      text: "I built the dashboard and reconciled its results with the source files. I also documented a calculation that excluded customers with no orders and showed how correcting the denominator changed the answer.",
+      sha: "533453bd68efddba271de0353967187769f7e4fe",
+    },
+    file: "answers.sql#L23-L25",
+    code: "WITH a AS (SELECT avg(freq) FILTER(experiment_group='free_delivery') AS f, avg(freq) FILTER(experiment_group='control') AS c FROM panel)\nSELECT round(f,6) AS free_delivery,round(c,6) AS control,round(100*(f/c-1),4) AS lift_pct FROM a;",
+    read: "Each row in the panel represents an assigned customer. Averaging frequency by group gives the expected number of orders per assigned user. The relative increase divides that difference by the paid group’s average.",
+    limit:
+      "The competition data covers four cities. Both groups could order overnight, so this test estimates the effect of the fee waiver. It cannot tell us what would happen if a store stopped delivering at night.",
+    question: "How could a delivery promotion win on orders and lose on margin?",
+  },
+  "appointment-attendance": {
+    revision: "3adbbdc800c04d8c5e4f92979b9b4020c1800eeb",
+    date: "Nov 2026",
+    role: "Model evaluation",
+    problem:
+      "How many appointments would be flagged for follow-up to identify most of the missed visits? A single accuracy score leaves this workload invisible.",
+    method:
+      "The project uses a chronological split and calibrated logistic regression. I selected a threshold of 0.210 on validation data and evaluated it on 16,579 later appointments from 3–8 June 2016.",
+    contribution: {
+      text: "I built the prediction pipeline and compared its results with a baseline. I separated model calibration, threshold selection and final testing so the last six days stayed out of tuning.",
+      sha: "4d2ebd48ec4850d22fc8dce66fd4c9fcc0f3f965",
+    },
+    file: "src/evaluation/threshold.py#L36-L52",
+    code: "total_cost = (cost_fp * fp) + (cost_fn * fn)",
+    read: "During validation, a missed no-show counted four times as much as a false alert. This was an assumed penalty for comparing thresholds. The project did not measure the monetary cost of either outcome.",
+    limit:
+      "The evaluation uses historical appointment records from Vitória, Brazil. It has not been validated in India or tested in a live reminder program. These results do not measure the effect of reminders on attendance.",
+    question: "What workload sits behind an 82% recall rate?",
+  },
   "solar-forecasting": {
     revision: "96250cf00b6b86e7a429bcdf9c2a8c17d3f608b7",
     date: "Dec 2025",

@@ -87,6 +87,42 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "zippto-night-owl",
+    title: "Zippto Night Owl",
+    summary:
+      "Compare free delivery with a ₹25 fee across 42,000 assigned users. Orders rose 14.9%, while night contribution fell ₹12.48 per user.",
+    caseStudy: true,
+    discipline: "Product analytics",
+    categories: ["data"],
+    stack: ["SQL", "DuckDB", "Python", "Streamlit", "Plotly"],
+    repository: "https://github.com/Har-dik25/zippto-night-owl-analytics",
+    collaboration: "unconfirmed",
+    cover: {
+      src: "/figures/zippto-night-owl.svg",
+      alt: "The estimated order increase falls from 29 per 1,000 users in week one to nearly zero by week eight.",
+      width: 740,
+      height: 430,
+    },
+  },
+  {
+    slug: "appointment-attendance",
+    title: "Appointment attendance",
+    summary:
+      "Evaluate missed appointments on 16,579 held-out records from Brazil and explore the trade-off between precision and recall.",
+    caseStudy: true,
+    discipline: "Applied machine learning",
+    categories: ["ai", "data"],
+    stack: ["Python", "scikit-learn", "pandas", "Streamlit"],
+    repository: "https://github.com/Har-dik25/Hospital-Appointment-No-Show-Prediction",
+    collaboration: "unconfirmed",
+    cover: {
+      src: "/figures/appointment-attendance.svg",
+      alt: "Held-out appointments grouped by attendance and model flag.",
+      width: 740,
+      height: 430,
+    },
+  },
+  {
     slug: "fake-news-detection",
     title: "TruthLens AI",
     caseStudy: true,

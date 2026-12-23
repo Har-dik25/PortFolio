@@ -92,6 +92,9 @@ export default async function Focus(props: Args) {
           </span>
           <h3>{job.role}</h3>
           <p>{job.work}</p>
+          <a className="text-link" href={job.record ?? job.href}>
+            LinkedIn internship post <ArrowUpRight />
+          </a>
           <div className="project-actions">
             {t.skills.map((name) => (
               <Link

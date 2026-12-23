@@ -19,7 +19,7 @@ function facts(id: string) {
     approach: s ? e.after : d.method,
     question: s ? e.question : d.question,
     problem: s?.problem ?? d.problem,
-    work: s?.contribution ?? d.read,
+    work: s?.contribution ?? d.contribution?.text ?? d.read,
     scope: s?.limitation ?? d.limit,
   };
 }
@@ -59,11 +59,15 @@ export function Compare() {
           >
             {all.map((p) => (
               <option key={p.slug} value={p.slug} disabled={p.slug === pair[1 - i]}>
-                {p.slug === "rural-healthcare"
-                  ? "Rural health"
-                  : p.slug === "solar-forecasting"
-                    ? "Solar power"
-                    : p.title}
+                {p.slug === "appointment-attendance"
+                  ? "Attendance"
+                  : p.slug === "zippto-night-owl"
+                    ? "Zippto"
+                    : p.slug === "rural-healthcare"
+                      ? "Rural health"
+                      : p.slug === "solar-forecasting"
+                        ? "Solar power"
+                        : p.title}
               </option>
             ))}
           </select>

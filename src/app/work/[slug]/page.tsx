@@ -91,7 +91,7 @@ export default async function StudyPage({ params }: Props) {
   const note = notes.find((n) => n.project === slug)!;
   const project = selectedWork[index],
     study = studies[slug],
-    next = selectedWork[index + 1] ?? caseStudies.find((p) => p.slug === "solar-forecasting")!;
+    next = selectedWork[index + 1] ?? caseStudies.find((p) => p.slug === "zippto-night-owl")!;
   return (
     <article className="shell subpage case-study" data-project={slug}>
       <ReadingProgress />

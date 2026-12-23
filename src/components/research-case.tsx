@@ -12,12 +12,14 @@ export function ResearchCase({ project: p }: { project: Project }) {
     base = p.repository + "/blob/" + d.revision + "/",
     next = projects.find((q) => q.slug === order[(order.indexOf(p.slug) + 1) % order.length])!,
     article = notes.find((n) => n.project === p.slug)!;
-  const path =
-    p.slug === "solar-forecasting"
-      ? "model/data/north/era5_raw_merged_north.csv"
-      : p.slug === "ocr-studio"
-        ? "outputs/sample.jpeg.json"
-        : "src/train.py";
+  const sources: Record<string, [string, string]> = {
+    "solar-forecasting": ["model/data/north/era5_raw_merged_north.csv", "Hourly source file"],
+    "ocr-studio": ["outputs/sample.jpeg.json", "Recorded project output"],
+    "fake-news-detection": ["src/train.py", "Training comparison"],
+    "zippto-night-owl": ["results/experiment.csv", "Experiment results"],
+    "appointment-attendance": ["reports/metrics/final_test_evaluation.md", "Test report"],
+  };
+  const [path, label] = sources[p.slug];
   return (
     <article className="shell subpage case-study" data-project={p.slug}>
       <ReadingProgress />
@@ -33,6 +35,11 @@ export function ResearchCase({ project: p }: { project: Project }) {
           <a className="primary-action" href="#demo">
             Try the experiment ↓
           </a>
+          {p.slug === "zippto-night-owl" && (
+            <a className="text-link" href={base + "Zippto-Night-Owl-Report.pdf"}>
+              Read the report <ArrowUpRight />
+            </a>
+          )}
           <Share />
         </div>
       </header>
@@ -102,12 +109,7 @@ export function ResearchCase({ project: p }: { project: Project }) {
                 View implementation <ArrowUpRight />
               </a>
               <a className="text-link" href={base + path}>
-                {p.slug === "fake-news-detection"
-                  ? "Training comparison"
-                  : p.slug === "ocr-studio"
-                    ? "Recorded project output"
-                    : "Hourly source file"}{" "}
-                <ArrowUpRight />
+                {label} <ArrowUpRight />
               </a>
             </div>
           </section>

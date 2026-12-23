@@ -1,4 +1,5 @@
 "use client";
+import { FeeExperiment, AttendanceExperiment } from "./profile-experiments";
 import { useState } from "react";
 import records from "@/content/sunlight.json";
 import samples from "@/content/ocr.json";
@@ -276,7 +277,17 @@ function OCR() {
 export function CaseLab({ slug }: { slug: string }) {
   return (
     <section className="research-box" id="demo">
-      {slug === "solar-forecasting" ? <Solar /> : slug === "ocr-studio" ? <OCR /> : <Truth />}
+      {slug === "zippto-night-owl" ? (
+        <FeeExperiment />
+      ) : slug === "appointment-attendance" ? (
+        <AttendanceExperiment />
+      ) : slug === "solar-forecasting" ? (
+        <Solar />
+      ) : slug === "ocr-studio" ? (
+        <OCR />
+      ) : (
+        <Truth />
+      )}
     </section>
   );
 }

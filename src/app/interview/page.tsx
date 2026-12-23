@@ -2,7 +2,7 @@ import { Interview } from "@/components/briefing";
 import { pageMeta } from "@/lib/site";
 export const metadata = pageMeta(
   "Interview mode — Hardik Choudhary",
-  "A guided presentation of six engineering projects.",
+  "A guided presentation of eight engineering projects.",
   "/interview/",
 );
 export default function Page() {

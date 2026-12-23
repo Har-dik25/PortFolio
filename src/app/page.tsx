@@ -1,3 +1,4 @@
+import { ProfileLinks, RecentStudies } from "@/components/profile-links";
 import Link from "next/link";
 import { FocusLinks } from "@/components/focus-links";
 import { Skills } from "@/components/skills";
@@ -69,7 +70,7 @@ export default function Home() {
               url: siteUrl("/about/"),
               image: siteUrl("/portrait.webp"),
               description: profile.bio,
-              sameAs: [profile.github, profile.linkedin],
+              sameAs: [profile.github, profile.linkedin, profile.kaggle],
               knowsAbout: capabilities.map((c) => c.name),
             },
           }).replace(/</g, "\\u003c"),
@@ -80,12 +81,11 @@ export default function Home() {
           {profile.availability && <span className="availability">{profile.availability}</span>}
           <h1 id="intro">
             Hi, I’m Hardik.
-            <br />
-            <em>I build AI tools.</em>
+            <em>I build AI &amp; data tools.</em>
           </h1>
           <p>
-            I’m a computer science student working on search and data engineering. My projects help
-            people explore Indian law, compare healthcare access and review clinical notes.
+            I study computer science at LPU. Across two internships at Futurense, I built reports to
+            track marketing performance and worked on AI-assisted clinical notes.
           </p>
           <div className="hero-actions">
             <Link prefetch={false} className="primary-action" href="#projects">
@@ -98,6 +98,7 @@ export default function Home() {
               <CirclePlay /> AI Playground
             </Link>
           </div>
+          <ProfileLinks />
         </div>
         <HeroFigure />
       </section>
@@ -128,6 +129,7 @@ export default function Home() {
             <SelectedProject key={p.slug} project={p} />
           ))}
         </div>
+        <RecentStudies />
       </section>
       <section className="technical-links" aria-label="Explore the engineering">
         <Link prefetch={false} href="/playground/">

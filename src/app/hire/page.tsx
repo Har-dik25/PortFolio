@@ -1,8 +1,9 @@
+import { ProfileLinks, RecentStudies } from "@/components/profile-links";
 import { PrintProfile, Share } from "@/components/share";
 import { FocusLinks } from "@/components/focus-links";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
 import { profile, resumes, experience, capabilities, credentials } from "@/content/profile";
 import { selectedWork } from "@/content/projects";
 import { studies } from "@/content/studies";
@@ -36,6 +37,7 @@ export default function Hire() {
         I build search interfaces, data pipelines and tools for reviewing AI output. At Futurense, I
         worked on marketing analytics and then on a clinical documentation prototype.
       </p>
+      <ProfileLinks />
       <div className="brief-actions project-actions">
         <a className="primary-action" download href={asset("/Hardik-Choudhary-Portfolio.pdf")}>
           Portfolio PDF <Download />
@@ -64,6 +66,7 @@ export default function Hire() {
           </article>
         ))}
       </section>
+      <RecentStudies />
       <section className="hire-row">
         <h2>Experience</h2>
         <div>
@@ -74,6 +77,9 @@ export default function Hire() {
               </span>
               <h3>{job.role}</h3>
               <p>{job.work}</p>
+              <a className="text-link" href={job.record ?? job.href}>
+                LinkedIn internship post <ArrowUpRight />
+              </a>
             </article>
           ))}
         </div>

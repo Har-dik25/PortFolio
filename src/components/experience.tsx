@@ -22,15 +22,22 @@ export function Experience() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            {item.href.startsWith("/") ? (
-              <Link className="text-link" href={item.href}>
-                {item.label} <ArrowUpRight />
-              </Link>
-            ) : (
-              <a className="text-link" href={item.href}>
-                {item.label} <ArrowUpRight />
-              </a>
-            )}
+            <div className="internship-links">
+              {item.href.startsWith("/") ? (
+                <Link className="text-link" href={item.href}>
+                  {item.label} <ArrowUpRight />
+                </Link>
+              ) : (
+                <a className="text-link" href={item.href}>
+                  {item.label} <ArrowUpRight />
+                </a>
+              )}
+              {item.record && (
+                <a className="text-link" href={item.record}>
+                  LinkedIn internship post <ArrowUpRight />
+                </a>
+              )}
+            </div>
           </div>
         </article>
       ))}

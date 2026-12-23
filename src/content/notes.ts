@@ -179,4 +179,55 @@ export const notes: Note[] = [
       },
     ],
   },
+  {
+    slug: "delivery-fee-test",
+    project: "zippto-night-owl",
+    topic: "Experiment design",
+    title: "Why zero orders belong in the average",
+    intro:
+      "In the Zippto fee experiment, an early query counted only people who placed an order. That changed the question the analysis answered.",
+    sections: [
+      {
+        title: "Start with the people assigned",
+        paragraphs: [
+          "A customer who places no orders never enters an order table. Starting with that table makes the experiment conditional on a purchase, even though the fee itself could influence who buys.",
+          "I started with the 42,000 assignments instead. A left join brought in night orders. Customers without a matching row kept their place in the panel with a frequency of zero.",
+        ],
+        example:
+          "Orders per assigned user were 0.7467 with free delivery and 0.6501 with the ₹25 fee. Dividing the difference by 0.6501 gives about 14.9% more orders.",
+      },
+      {
+        title: "Check what the extra orders earned",
+        paragraphs: [
+          "Free delivery lowered night contribution margin by ₹12.48 per assigned user over eight weeks. The first week showed a clear increase in orders. By week eight the estimate was close to zero and its interval included both gains and losses.",
+          "My recommendation for the case was to restore the fee and test which shifts to keep. Deciding whether to close a shift would require a separate comparison of service levels and avoidable costs.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "reading-recall",
+    project: "appointment-attendance",
+    topic: "Model evaluation",
+    title: "How many alerts does 82% recall generate?",
+    intro:
+      "A model flagged 2,531 of the 3,087 missed appointments in a historical test set. To understand the workload, look at everyone it flagged.",
+    sections: [
+      {
+        title: "Two denominators, one set of predictions",
+        paragraphs: [
+          "Recall starts with appointments that were missed. Precision starts with the appointments the model flagged. The numerator is the same in both calculations.",
+          "In this test, the model also flagged 6,428 appointments that people attended. That brings the total to 8,959 flags. The meaning of the 82% figure changes once you see how many alerts were false positives.",
+        ],
+        example: "Recall = 2,531 ÷ 3,087 = 81.99%. Precision = 2,531 ÷ 8,959 = 28.25%.",
+      },
+      {
+        title: "Keep the test period separate",
+        paragraphs: [
+          "I chose the threshold using the validation period and saved the final six days for evaluation. Repeatedly adjusting it to improve the test result would undermine the purpose of holding out those days.",
+          "These appointments came from Vitória, Brazil, in 2016. I would need new evaluation data for a different setting and a separate experiment to find out if reminders improve attendance.",
+        ],
+      },
+    ],
+  },
 ];

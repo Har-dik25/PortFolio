@@ -6,11 +6,13 @@ await mkdir("public/social", { recursive: true });
 const cards = [
   {
     slug: "home",
-    title: ["Hi, I’m Hardik.", "I build AI tools."],
+    title: ["Hi, I’m Hardik.", "AI & data tools."],
     subtitle: "AI & Data Engineering",
     image: "/figures/gap-distribution.svg",
   },
   ...[
+    ["zippto-night-owl", "Zippto", "Night Owl", "Experiment design"],
+    ["appointment-attendance", "Appointment", "attendance", "Model evaluation"],
     ["solar-forecasting", "Solar power", "Forecasting", "Time series"],
     ["fake-news-detection", "TruthLens AI", "Attention weights", "Sequence modelling"],
     ["ocr-studio", "OCR Studio", "Recovering text", "Document processing"],

@@ -15,6 +15,27 @@ import solar from "../src/content/sunlight.json" with { type: "json" };
 import fixtures from "../src/content/ocr.json" with { type: "json" };
 import { caseStudies, selectedWork } from "../src/content/projects.ts";
 import { readFileSync, statSync } from "node:fs";
+import experiments from "../src/content/experiments.json" with { type: "json" };
+const {
+  weeks,
+  freq,
+  margin,
+  attendance: { tp, fn, fp, tn },
+} = experiments;
+assert.equal(weeks.length, 8);
+for (const [index, [free, paid, difference, low, high]] of weeks.entries()) {
+  assert(Math.abs(free - paid - difference) < 1e-10);
+  assert(low <= difference && difference <= high);
+  assert.equal(low <= 0 && high >= 0, index >= 6);
+}
+for (const [i, total] of freq.entries())
+  assert(Math.abs(weeks.reduce((sum, week) => sum + week[i], 0) - total) < 1e-10);
+assert.equal(((100 * freq[2]) / freq[1]).toFixed(1), "14.9");
+assert(Math.abs(margin[0] - margin[1] - margin[2]) < 1e-10);
+assert.equal(margin[2].toFixed(2), "-12.48");
+assert.equal(tp + fn + fp + tn, 16579);
+assert.equal(((100 * tp) / (tp + fn)).toFixed(2), "81.99");
+assert.equal(((100 * tp) / (tp + fp)).toFixed(2), "28.25");
 assert.deepEqual([...order].sort(), caseStudies.map((p) => p.slug).sort());
 for (const t of tracks) {
   assert(

@@ -6,12 +6,26 @@ function internship(index: number) {
     date: job.period,
     title: job.role,
     work: job.company + " · " + job.work,
-    href: job.href,
-    link: job.label,
+    href: job.record ?? job.href,
+    link: "LinkedIn internship post",
     tools: job.stack.join(" · "),
   };
 }
 const events = [
+  {
+    date: "December 2026",
+    title: "Zippto Night Owl",
+    work: "Compared order frequency and contribution margin for 42,000 users in the India AI Open case.",
+    href: "/work/zippto-night-owl/",
+    link: "Explore the experiment",
+  },
+  {
+    date: "November 2026",
+    title: "Appointment attendance",
+    work: "Tested a model on later appointments and measured how many alerts were false positives.",
+    href: "/work/appointment-attendance/",
+    link: "See the test results",
+  },
   {
     date: "September 2026",
     title: "Rural Healthcare Access Gap Mapper",

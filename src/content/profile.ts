@@ -7,12 +7,13 @@ export const profile = {
   email: "hardikkumar2583@gmail.com",
   github: "https://github.com/Har-dik25",
   linkedin: "https://www.linkedin.com/in/hardik8/",
+  kaggle: "https://www.kaggle.com/choudhary25",
   degree: "B.Tech in Computer Science & Engineering",
   school: "Lovely Professional University, Punjab",
   graduation: "Expected July 2027",
-  bio: "I study computer science in Punjab. I’m drawn to questions that start with a messy dataset and end with a tool someone can actually use. That has taken me from mapping rural healthcare access to building search over Indian legal texts.",
+  bio: "I study computer science at Lovely Professional University. I build search tools that help readers trace an answer back to its source. I also use Python and SQL to test business decisions, like whether extra orders cover the cost of free delivery.",
   practice:
-    "During two internships at Futurense, I worked on the steps between a model and the person using it, from cleaning marketing data for analysts to retrieving references for a clinical note prototype. I’m interested in early-career roles where I can keep working across that boundary.",
+    "At Futurense, I started with marketing data, lead forecasts and Power BI reports. I returned the next summer to work on guideline retrieval and draft review for MediNote. I’m looking for early-career work in applied AI and data engineering.",
 };
 export const resumes = [
   {
@@ -35,6 +36,7 @@ export const experience = [
     stack: ["Python", "FastAPI", "Embeddings"],
     label: "MediNote case study",
     href: "/work/medinote/",
+    record: "https://www.linkedin.com/posts/hardik8_internship-ugcPost-7504192690834636800-pZMF/",
   },
   {
     role: "Data Intern",
@@ -42,7 +44,7 @@ export const experience = [
     period: "Jun – Aug 2025",
     work: "Cleaned marketing data for funnel and cohort analysis. Built lead-volume forecasts and Power BI reports to track conversion drop-offs.",
     stack: ["Forecasting", "Power BI", "Data preparation"],
-    label: "Internship record",
+    label: "LinkedIn internship post",
     href: "https://www.linkedin.com/posts/hardik8_internship-activity-7429402370805047296-5OnB",
   },
 ];

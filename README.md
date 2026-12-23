@@ -2,7 +2,7 @@
 
 [Live portfolio](https://har-dik25.github.io/PortFolio/) · [Projects](https://har-dik25.github.io/PortFolio/work/) · [AI playground](https://har-dik25.github.io/PortFolio/playground/) · [Recruiter overview](https://har-dik25.github.io/PortFolio/hire/) · [Portfolio PDF](https://har-dik25.github.io/PortFolio/Hardik-Choudhary-Portfolio.pdf)
 
-A static Next.js portfolio for AI and data engineering work. The home page links to six interactive case studies, six engineering notes and a searchable archive of 16 projects. Use Ctrl+K or Command+K to find an experiment, project, résumé or contact action. The theme follows the system until a visitor chooses a setting. Only the theme choice is stored locally.
+A static Next.js portfolio for AI and data engineering work. The home page links to eight interactive case studies, eight engineering notes and a searchable archive of 18 projects. Use Ctrl+K or Command+K to find an experiment, project, résumé or contact action. The theme follows the system until a visitor chooses a setting. Only the theme choice is stored locally.
 
 ## Explore the site
 
@@ -12,7 +12,7 @@ A static Next.js portfolio for AI and data engineering work. The home page links
 - `/hire/` brings together the two résumés, email link, internships, selected project contributions and credentials.
 
 - `/focus/ai/`, `/focus/analytics/` and `/focus/engineering/` are static pages with shareable URLs, matching case studies, notes, internship experience and résumé options. Keep the links on the production GitHub Pages path `/PortFolio/`.
-- `/compare/` and `/interview/` use the same six projects. The URL remembers the selected projects. Choose a slide, then use the previous and next buttons or the arrow keys while focused on those controls. The skills browser, district weight scenarios and architecture stages have dedicated copy actions.
+- `/compare/` and `/interview/` use the same eight projects. The URL remembers the selected projects. Choose a slide, then use the previous and next buttons or the arrow keys while focused on those controls. The skills browser, district weight scenarios and architecture stages have dedicated copy actions.
 - Each flagship case study has a 60-second silent WebM walkthrough and a WebVTT caption track in `public/tours/`. The healthcare video demonstrates the portfolio tools. The other two use the local guest and synthetic frontend builds described below.
 - The recruiter page offers a print layout and a downloadable two-page portfolio. Its PDF and the page contain the selected portrait and public contact information.
 
@@ -76,8 +76,10 @@ To change a featured project, update the inventory, study, demo copy, note and c
 
 ## Reproduce the additional case studies
 
-The project index is in `src/content/projects.ts`. `featuredOrder` selects the original three projects for the homepage, dashboard and recorded tours. The other three use `caseStudy` and `src/content/portfolio.ts`. Each source revision, focus area, example and discussion question is recorded there. Keep the six note-to-project associations, screenshots, metadata and sources current. When changing a pinned revision, check the links in the skill browser as well.
+The project index is in `src/content/projects.ts`. `featuredOrder` selects the original three projects for the homepage, dashboard and recorded tours. The other five use `caseStudy` and `src/content/portfolio.ts`. Each source revision, focus area, example and discussion question is recorded there. Keep the eight note-to-project associations, screenshots, metadata and sources current. When changing a pinned revision, check the links in the skill browser as well.
 
+- The Zippto chart uses the weekly order differences, 95% intervals and eight-week means in [experiment.csv](https://github.com/Har-dik25/zippto-night-owl-analytics/blob/b7803361daac5ebdfa65fdcc6fc69e0f894ca568/results/experiment.csv). The arrays in `src/content/experiments.json` start with the free arm mean, paid arm mean and difference per assigned customer. Weekly rows also include the lower and upper bounds. The chart scales order counts by 1,000.
+- The appointment demo uses only the four aggregate counts from [the final test report](https://github.com/Har-dik25/Hospital-Appointment-No-Show-Prediction/blob/3adbbdc800c04d8c5e4f92979b9b4020c1800eeb/reports/metrics/final_test_evaluation.md). The test covers Vitória, Brazil in June 2016. The demo recalculates recall and precision for a fixed threshold.
 - The solar example uses the first 168 hourly `ssrd` values in [the north file](https://github.com/LeviAckermanZ9/solar-power-generation-forecasting/blob/96250cf00b6b86e7a429bcdf9c2a8c17d3f608b7/model/data/north/era5_raw_merged_north.csv). It predicts that input with the previous day or the prior-day average for each hour. It retains the two readings of −2 for inspection. The separate ensemble metrics come from the project configuration. Generation forecasts could not be reproduced from the available artifacts.
 - The [TruthLens attention example](https://github.com/Har-dik25/Fake-News-Detection-System/blob/ab403bdced0a7664f1cd4ade4f24337272e6589d/src/bilstm_attention.py) uses scalar identity projections and a short sequence to demonstrate pooling. No trained classifier runs in this portfolio.
 - The [OCR Studio cutoff](https://github.com/Har-dik25/OCR-Studio-Offline-Image-to-JSON-Web-App/blob/1f4ff22ee850d4a56b12de221a514b01a3ca0c28/app.py#L18-L33) is replayed at three settings. Run `node scripts/ocr-fixtures.mjs` with `OCR_TOOLS` set to a separate tools directory containing `tesseract.js@7.0.0` and `@tesseract.js-data/eng@1.0.0`. The generator uses sharp to rasterize the two test documents and Tesseract to export six results to `src/content/ocr.json`. Keep the font available and review any differences before committing generated data.
