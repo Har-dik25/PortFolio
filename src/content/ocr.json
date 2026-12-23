@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Packing slip",
+    "lines": [
+      "Dispatch 0784",
+      "Blue pens   12",
+      "Paper clips   40"
+    ],
+    "runs": [
+      {
+        "threshold": 100,
+        "text": "Dispatch 0784"
+      },
+      {
+        "threshold": 150,
+        "text": "Dispatch 0784\nBlue pens 12"
+      },
+      {
+        "threshold": 200,
+        "text": "Dispatch 0784\nBlue pens 12\nPaper clips 40"
+      }
+    ]
+  },
+  {
+    "name": "Library receipt",
+    "lines": [
+      "Reading room B",
+      "Item 0056",
+      "Shelf 8   Row 4"
+    ],
+    "runs": [
+      {
+        "threshold": 100,
+        "text": "Reading room B"
+      },
+      {
+        "threshold": 150,
+        "text": "Reading room B\nItem 0056"
+      },
+      {
+        "threshold": 200,
+        "text": "Reading room B\nItem 0056\nShelf 8 Row 4"
+      }
+    ]
+  }
+]

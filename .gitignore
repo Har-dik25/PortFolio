@@ -62,3 +62,7 @@ server.log
 /examples/
 /tests/
 AGENTS.md
+# Local source materials and database files
+/Portfolio_Redesign_Master_Guidelines.md
+/upload/
+/db/

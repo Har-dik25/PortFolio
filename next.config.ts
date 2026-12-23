@@ -1,20 +1,16 @@
 import type { NextConfig } from "next";
 
-const isProd = process.env.NODE_ENV === "production";
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (isProd ? "/PortFolio" : "");
-
-const nextConfig: NextConfig = {
+const basePath = (
+  process.env.NEXT_PUBLIC_BASE_PATH ?? (process.env.NODE_ENV === "production" ? "/PortFolio" : "")
+).replace(/\/$/, "");
+const config: NextConfig = {
   output: "export",
-  basePath: basePath ? basePath : undefined,
-  assetPrefix: basePath ? `${basePath}/` : undefined,
-  images: {
-    unoptimized: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  reactStrictMode: false,
+  outputFileTracingRoot: process.cwd(),
+  basePath,
+  trailingSlash: true,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  images: { unoptimized: true },
+  reactStrictMode: true,
+  devIndicators: false,
 };
-
-export default nextConfig;
-
+export default config;

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+The portfolio map plots 640 modelled districts.
+
+00:00:06.000 --> 00:00:12.000
+Switch from the overall gap to staffing.
+
+00:00:12.000 --> 00:00:18.000
+Compare infrastructure scores for the same two districts.
+
+00:00:18.000 --> 00:00:24.000
+Use the district picker to change one side of the comparison.
+
+00:00:24.000 --> 00:00:30.000
+Restore the original pair and overall score.
+
+00:00:30.000 --> 00:00:36.000
+The ranking experiment starts with the five published weights.
+
+00:00:36.000 --> 00:00:42.000
+Increase the influence of travel time. All weights rescale together.
+
+00:00:42.000 --> 00:00:48.000
+Raise the weight for vacancies and check the rank change.
+
+00:00:48.000 --> 00:00:54.000
+Select a high-scoring district to inspect its position.
+
+00:00:54.000 --> 00:01:00.000
+Reset to compare against the original assumptions.

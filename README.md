@@ -1,362 +1,93 @@
-<div align="center">
+# Hardik Choudhary’s portfolio
 
-<!-- Hero Banner -->
-<img src="./assets/readme/hero-banner.svg" alt="Hardik Choudhary - AI and data systems engineer" width="100%" />
+[Live portfolio](https://har-dik25.github.io/PortFolio/) · [Projects](https://har-dik25.github.io/PortFolio/work/) · [AI playground](https://har-dik25.github.io/PortFolio/playground/) · [Recruiter overview](https://har-dik25.github.io/PortFolio/hire/) · [Portfolio PDF](https://har-dik25.github.io/PortFolio/Hardik-Choudhary-Portfolio.pdf)
 
-<br/><br/>
+A static Next.js portfolio for AI and data engineering work. The home page links to six interactive case studies, six engineering notes and a searchable archive of 16 projects. Use Ctrl+K or Command+K to find an experiment, project, résumé or contact action. The theme follows the system until a visitor chooses a setting. Only the theme choice is stored locally.
 
-<!-- Action & CV Buttons -->
-<p align="center">
-  <a href="https://har-dik25.github.io/PortFolio/">
-    <img src="https://img.shields.io/badge/Live_Portfolio-Website-10B981?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0F172A" height="38" alt="Live Portfolio Website" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/Har-dik25/Har-dik25/raw/main/CV_Hardik_AI_ML.pdf">
-    <img src="https://img.shields.io/badge/Download_CV-Resume,_PDF-38BDF8?style=for-the-badge&logo=googledocs&logoColor=white&labelColor=0F172A" height="38" alt="Download CV" />
-  </a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/Har-dik25/Har-dik25/raw/main/CV_Hardik_Data_Analytics.pdf">
-    <img src="https://img.shields.io/badge/Data_Analytics_CV-Resume,_PDF-818CF8?style=for-the-badge&logo=googledocs&logoColor=white&labelColor=0F172A" height="38" alt="Data Analytics CV" />
-  </a>
-</p>
+## Explore the site
 
-<!-- Tech Stack Badges -->
-<p align="center">
-  <img src="https://img.shields.io/badge/Next.js_16-black?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 16" />&nbsp;
-  <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />&nbsp;
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />&nbsp;
-  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />&nbsp;
-  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion" />&nbsp;
-  <img src="https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=github-pages&logoColor=white" alt="GitHub Pages" />
-</p>
+- **Explore 3D** opens a WebGL viewer from the homepage. Drag the chart or focus it and press the arrow keys to rotate it. Use + and − to zoom, Home to reset and Escape to close. Rendering is on demand. The viewer falls back to Canvas 2D when WebGL is unavailable.
+- `/playground/` compares search rankings, lets you change five district weights, estimates travel time and shows a synthetic note review. The active experiment is in the URL. It requires no model service, API key or database.
+- `/dashboard/` includes monthly commit counts, links to revisions, source-file counts and a reproducible travel model comparison.
+- `/hire/` brings together the two résumés, email link, internships, selected project contributions and credentials.
 
-<!-- Social & Profiles Bar -->
-<p align="center">
-  <a href="https://www.linkedin.com/in/hardik8/">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" height="32" alt="LinkedIn" />
-  </a>&nbsp;
-  <a href="mailto:hardikkumar2583@gmail.com">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" height="32" alt="Email" />
-  </a>&nbsp;
-  <a href="https://github.com/Har-dik25">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="32" alt="GitHub" />
-  </a>&nbsp;
-  <a href="https://www.kaggle.com/hardik8">
-    <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white" height="32" alt="Kaggle" />
-  </a>&nbsp;
-  <a href="https://leetcode.com/u/Har-dik25/">
-    <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" height="32" alt="LeetCode" />
-  </a>&nbsp;
-  <a href="https://www.hackerrank.com/profile/har-dik25">
-    <img src="https://img.shields.io/badge/HackerRank-00EA64?style=for-the-badge&logo=hackerrank&logoColor=white" height="32" alt="HackerRank" />
-  </a>
-</p>
+- `/focus/ai/`, `/focus/analytics/` and `/focus/engineering/` are static pages with shareable URLs, matching case studies, notes, internship experience and résumé options. Keep the links on the production GitHub Pages path `/PortFolio/`.
+- `/compare/` and `/interview/` use the same six projects. The URL remembers the selected projects. Choose a slide, then use the previous and next buttons or the arrow keys while focused on those controls. The skills browser, district weight scenarios and architecture stages have dedicated copy actions.
+- Each flagship case study has a 60-second silent WebM walkthrough and a WebVTT caption track in `public/tours/`. The healthcare video demonstrates the portfolio tools. The other two use the local guest and synthetic frontend builds described below.
+- The recruiter page offers a print layout and a downloadable two-page portfolio. Its PDF and the page contain the selected portrait and public contact information.
 
-</div>
+## Run locally
 
----
+Use Node.js 24 and npm.
 
-## About
-
-I'm a Computer Science and Engineering student at **Lovely Professional University**, focused on **applied AI, data engineering, and analytics**. I build end-to-end projects that turn raw data into useful tools—from ingestion and analysis to retrieval or machine learning, APIs, and user interfaces. My work includes healthcare access analytics, legal document retrieval, market-news analysis, and explainable NLP. I work mainly with Python and SQL, alongside FastAPI, PyTorch, scikit-learn, React, and Streamlit.
-
-<br/>
-
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="./assets/readme/card-data-eng.svg" width="100%" alt="Data Engineering" />
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="./assets/readme/card-data-sci.svg" width="100%" alt="Data Science" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="./assets/readme/card-applied-ai.svg" width="100%" alt="Applied AI" />
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="./assets/readme/card-agentic.svg" width="100%" alt="Agentic Systems" />
-    </td>
-  </tr>
-</table>
-
----
-
-## How the systems fit together
-
-<table width="100%" border="0" cellspacing="0" cellpadding="8">
-  <tr>
-    <td width="28%" align="center" valign="middle">
-      <img src="./assets/readme/ingest-shape.svg" width="100%" alt="Ingest and Shape" />
-    </td>
-    <td width="72%" valign="middle">
-      <h3 style="margin: 0 0 4px 0;">Ingest and shape</h3>
-      <p style="color: #38BDF8; font-weight: 600; margin: 0 0 8px 0;">Source data into trusted tables</p>
-      <ul style="margin: 0; padding-left: 20px; color: #94A3B8;">
-        <li>RSS, SEC EDGAR, FNSPID and NSE feeds, deduplicated and chunked</li>
-        <li>SQLite warehouse: 640 districts and 673,638 villages</li>
-        <li>Parquet feature tables joined with weather and city event data</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="28%" align="center" valign="middle">
-      <img src="./assets/readme/card-applied-ai.svg" width="100%" alt="Retrieve and Ground" />
-    </td>
-    <td width="72%" valign="middle">
-      <h3 style="margin: 0 0 4px 0;">Retrieve and ground</h3>
-      <p style="color: #38BDF8; font-weight: 600; margin: 0 0 8px 0;">Deterministic hybrid search and vector index</p>
-      <ul style="margin: 0; padding-left: 20px; color: #94A3B8;">
-        <li>Hybrid dense (ChromaDB / Qdrant) + sparse (BM25) with Reciprocal Rank Fusion</li>
-        <li>Cross-encoder rerankers (ms-marco-MiniLM-L-6-v2) for high-precision retrieval</li>
-        <li>Verbatim statutory & clinical citation extraction (0% hallucination)</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="28%" align="center" valign="middle">
-      <img src="./assets/readme/card-data-sci.svg" width="100%" alt="Model and Explain" />
-    </td>
-    <td width="72%" valign="middle">
-      <h3 style="margin: 0 0 4px 0;">Model and explain</h3>
-      <p style="color: #38BDF8; font-weight: 600; margin: 0 0 8px 0;">Calibrated predictions with explainable AI</p>
-      <ul style="margin: 0; padding-left: 20px; color: #94A3B8;">
-        <li>BERT + BiLSTM self-attention ensembles with token-level attention heatmaps</li>
-        <li>HistGradientBoosting & Random Forest classifiers with SHAP delay drivers</li>
-        <li>Lead-lag cross-correlation testing (±5 days) with p-value significance</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td width="28%" align="center" valign="middle">
-      <img src="./assets/readme/card-agentic.svg" width="100%" alt="Act and Audit" />
-    </td>
-    <td width="72%" valign="middle">
-      <h3 style="margin: 0 0 4px 0;">Act and audit</h3>
-      <p style="color: #38BDF8; font-weight: 600; margin: 0 0 8px 0;">Gated autonomous execution with human-in-the-loop</p>
-      <ul style="margin: 0; padding-left: 20px; color: #94A3B8;">
-        <li>Multi-tool chained execution (≥3 tools per ticket) with @resilient_tool retries</li>
-        <li>Zero-LLM deterministic rule engines + full tamper-evident audit logs</li>
-        <li>Interactive dashboards & workspaces (FastAPI, React/Vite, Next.js, Streamlit)</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
----
-
-## Featured systems
-
-Six projects that show how I work across data, applied AI, analytics, and software.
-
-### [Rural Healthcare Access Gap Mapper](https://github.com/Har-dik25/Rural-Healthcare-Access-Gap)
-
-<img src="./assets/readme/project-rural-health.svg" width="100%" alt="Rural Healthcare Access Gap Mapper" />
-
-- Combines MoHFW, Census, NFHS-5, and travel-time data for **640 districts and 673,638 villages** in a SQLite analytical warehouse.
-- Adds a composite Access Gap Index and a 12-module Streamlit dashboard with GIS maps, district drill-downs, and resource-allocation what-if analysis.
-- **Status:** Decision-support prototype using public data; runs locally with documented tests.
-
-<br/>
-
-### [Samvidhan AI (LegalMind)](https://github.com/Har-dik25/Samvidhan_AI)
-
-<img src="./assets/readme/project-samvidhan.svg" width="100%" alt="Samvidhan AI (LegalMind)" />
-
-```mermaid
-flowchart TD
-    Query["Query<br/><sub>a legal question</sub>"]
-    Preprocess["Preprocess<br/><sub>query cleanup and doctrine expansion</sub>"]
-    
-    subgraph Offline["Built offline: 3,840+ chunks"]
-        Dense["Dense retrieval<br/><sub>all-MiniLM-L12-v2 vectors in ChromaDB</sub>"]
-        Sparse["Sparse retrieval<br/><sub>BM25 keyword index, exact term matching</sub>"]
-    end
-
-    RankFusion["Rank fusion<br/><sub>reciprocal rank fusion with section boost</sub>"]
-    Rerank["Rerank<br/><sub>cross-encoder ms-marco-MiniLM-L-6-v2</sub>"]
-    Synthesize["Synthesize<br/><sub>extractive: quotes the statute text</sub>"]
-
-    Query --> Preprocess
-    Preprocess -.-> Dense
-    Preprocess -.-> Sparse
-    Dense -.-> RankFusion
-    Sparse -.-> RankFusion
-    RankFusion --> Rerank
-    Rerank --> Synthesize
-
-    Overview["Overview"]
-    Subclause["Sub-clause breakdown"]
-    Penal["Penal liability"]
-    Mapping["IPC/CrPC to BNS/BNSS"]
-    Precedents["Precedents"]
-
-    Synthesize --- Overview
-    Synthesize --- Subclause
-    Synthesize --- Penal
-    Synthesize --- Mapping
-    Synthesize --- Precedents
+```sh
+npm ci
+npm run dev
 ```
 
-- Implements hybrid retrieval over **3,840+ legal chunks**, combining ChromaDB dense search, BM25, reciprocal-rank fusion, and cross-encoder reranking.
-- Zero-LLM extractive legal intelligence engine over the Indian legal corpus (BNS/BNSS/BSA 2023, Constitution of India, IPC/CrPC, and landmark Supreme Court precedents) delivering verbatim statutory answers (0% hallucination) in <0.02s.
-- **Status:** Decision-support prototype with interactive IPC↔BNS and CrPC↔BNSS transmuters.
+Open [the development site](http://localhost:3000/). To preview the same static output used on GitHub Pages, run the following commands.
 
-<br/>
-
-### [Algorithmic Market Sentiment & News Vector Correlation Platform](https://github.com/Har-dik25/Algorithmic-Market-Sentiment-News-Vector-Correlation-Platform)
-
-- Ingests financial news, SEC filings, FNSPID data, and NSE feeds; cleans and indexes text in Qdrant for semantic search.
-- Tests news-sentiment signals against returns with lead-lag correlation and p-values, with a HistGradientBoosting model for comparison.
-- **Status:** End-to-end exploratory research pipeline; not a trading system.
-
-<br/>
-
-### [TransitAI: Public Transport Delay Analyzer](https://github.com/Har-dik25/TransitAI)
-
-<img src="./assets/readme/project-transit-ai.svg" width="100%" alt="TransitAI: Public Transport Delay Analyzer" />
-
-- Uses a `make`-driven pipeline to join **simulated NYC MTA bus trips** with historical weather and city events, then trains delay models with SHAP explanations.
-- Features a 12-KPI dashboard, "What-If" trip delay simulator, and 7-day forecast with hypothetical storm scenarios.
-- **Status:** Fully reproducible ML pipeline with Makefile and automated validation.
-
-<br/>
-
-### [MediNote — AI Medical Documentation & Copilot](https://github.com/Har-dik25/MediNote)
-
-- Open-source, zero-cost AI medical copilot that listens to doctor-patient conversations and synthesizes structured SOAP notes, suggests ICD-10 codes, and flags drug interactions.
-- Runs HuggingFace Whisper locally for privacy-preserving transcription, with Llama 3 via Groq, LangChain orchestration, and a local ChromaDB vector store grounded in NICE, CDC, EMA, and WHO guidelines.
-- **Status:** Applied AI internship project at Futurense Technologies.
-
-<br/>
-
-### [ShopWave — Autonomous Support Resolution Agent](https://github.com/Har-dik25/ShopWave_Autonomous_Support_Resolution_Agent)
-
-- Rule-based (zero-LLM) autonomous support resolution agent for the NexusDesk e-commerce platform that processes 20 customer tickets concurrently (8 workers, ~0.13s total) using a 9-tool toolkit with chained calls (fetch → verify → act → reply).
-- Classifies tickets into 8 categories with urgency detection, executes refunds/cancellations/replacements, escalates ambiguous cases, and emits a complete audit log.
-- **Status:** Zero-LLM, zero-dependency pure Python 3.10+ standard library implementation.
-
----
-
-## 🌐 The Portfolio Web Application
-
-This repository contains the complete source code for **Hardik's AI/ML Engineer Portfolio Website**, built using modern web standards, server-ready component architecture, and static deployment optimization for GitHub Pages.
-
-### ✨ Key Features
-
-- **Dynamic Pipeline Flow Animation:** Interactive SVG visualization representing end-to-end data ingestion, embedding, LLM reasoning, and application output with live metrics.
-- **Interactive Bento-Grid Skills:** Categorized skill inventory (Languages, AI/ML, Backend, Databases, Frontend, Tools) featuring SVG circular proficiency meters and hover tilt micro-interactions.
-- **Curated Systems & Project Showcases:** In-depth architectural cards with interactive tabs, live deployment links, technical challenges, and direct repository access.
-- **Verified Credentials & Education:** Detailed timeline with verified credential badges, GPA breakdowns, coursework, and direct certificate verification links.
-- **Modern Design Aesthetics:** Fluid responsive layout, dark/light theme toggle with persistent storage, ambient amber-gold glow effects, and smooth section transitions powered by Framer Motion.
-- **Static Export Optimization:** Pre-rendered HTML/CSS/JS export engineered for high performance, zero-latency delivery, and SEO optimization.
-
----
-
-## 🛠️ Tech Stack & Architecture
-
-| Layer | Technology | Details |
-| :--- | :--- | :--- |
-| **Framework** | [Next.js 16 (App Router)](https://nextjs.org/) | Static site generation (`output: "export"`), high speed pre-rendering |
-| **Language** | [TypeScript 5](https://www.typescriptlang.org/) | Strict end-to-end type safety |
-| **UI Library** | [React 19](https://react.dev/) | Modern concurrent features & client components |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Modern utility-first styling with custom OKLCH color palettes |
-| **Animations** | [Framer Motion](https://www.framer.com/motion/) | Parallax blobs, 3D card tilt, floating geometric accents, spring physics |
-| **UI Primitives** | [Radix UI](https://www.radix-ui.com/) / [shadcn/ui](https://ui.shadcn.com/) | Accessible dialogs, drawers, accordions, and dropdowns |
-| **Icons** | [Lucide React](https://lucide.dev/) | Clean, consistent vector iconography |
-| **Deployment** | [GitHub Pages](https://pages.github.com/) + [GitHub Actions](https://github.com/features/actions) | Automated CI/CD build & deploy pipeline |
-
-### 📂 Directory Structure
-
-```text
-PortFolio/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # Automated CI/CD pipeline for GitHub Pages
-├── assets/
-│   └── readme/                 # SVG architecture diagrams and banner assets
-├── public/                     # Static public assets (icons, images, .nojekyll)
-├── src/
-│   ├── app/
-│   │   ├── globals.css         # OKLCH design tokens, gradients, animations
-│   │   ├── layout.tsx          # Root layout with metadata and theme provider
-│   │   └── page.tsx            # Composition of all portfolio sections
-│   ├── components/
-│   │   ├── ui/                 # Accessible UI components (Radix / shadcn)
-│   │   ├── sections/           # Section modules (Hero, About, Skills, Projects,
-│   │   │                       #  Experience, Education, Certifications, Contact)
-│   │   ├── ai-pipeline-flow.tsx# Interactive animated pipeline visualizer
-│   │   └── navbar.tsx          # Responsive navigation with mobile drawer
-│   └── lib/
-│       ├── portfolio-data.ts   # Unified data source for projects, skills & bio
-│       └── utils.ts            # Utility functions (cn helper, formatting)
-├── next.config.ts              # Static export & GitHub Pages basePath configuration
-├── package.json                # Project dependencies and npm scripts
-└── tsconfig.json               # TypeScript configuration
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm run check:export
+npm start
 ```
 
----
+Open [the production preview](http://127.0.0.1:3000/PortFolio/). The preview serves only the exported `out/` directory.
 
-## 🚀 Getting Started Locally
+## Edit the portfolio
 
-### Prerequisites
+| File | Content |
+| --- | --- |
+| `src/content/profile.ts` | Profile, public contact channels, education, experience, credentials and résumé URLs |
+| `src/content/projects.ts` | Project inventory, categories, repository availability, technology stacks and featured order |
+| `src/content/studies.ts` | Case-study narrative, contributions, scope, limitations and commit-pinned evidence |
+| `src/content/notes.ts` | Engineering notes, worked examples and related project slugs |
+| `src/content/demos.ts` | Demo introductions and the four interactive architecture stages per study |
+| `src/content/pipelines.ts` | Worked traces, trade-offs and implementation paths in each pinned revision |
+| `src/content/labs.ts` and `src/lib/experiments.ts` | Experiment catalog, BM25, concept vectors, rank fusion, index weights and travel models |
+| `src/content/activity.json` | Dated commits and file counts for the three featured repositories |
+| `src/lib/scene.ts` | Chart projection, geometry and renderers |
+| `src/content/cases.ts` | Six guest excerpts, source line numbers and keyword matching |
+| `src/content/districts.json` | Modelled data for the district map and score verification |
+| `src/app/globals.css`, `design.css`, `demos.css` | Page layout, theme tokens, responsive rules and interactive examples |
+| `public/portrait.webp` | Approved headshot for the About page |
+| `public/figures/` | Original data figures and labeled architecture illustrations |
+| `public/screens/` | Local demo screenshots in WebP, with compact cover sizes |
+| `public/social/` | Share images, regenerated with `npm run render:social` |
 
-Ensure you have **Node.js 18+** installed:
+The rural healthcare figures use the centroids and gap indices in the project’s [district summary](https://github.com/Har-dik25/Rural-Healthcare-Access-Gap/blob/0fe1e1a0a071dfbd6b3588aa5fdf0eef85dc5538/data/processed/district_summary.csv). The map colors change at index values 30, 50 and 70. The surface shows relative observation density on the infrastructure/staffing score plane, smoothed with a Gaussian kernel. Coordinates and several inputs in the upstream dataset are modelled.
 
-```bash
-node -v
-npm -v
-```
+The two Samvidhan AI screenshots show its guest interface at revision `67edffe`. The local capture build restored missing Framer Motion imports in the layout, comparator and graph. The MediNote screenshots show the built-in example note in the MediMate frontend at revision `d534e52`, using a synthetic transcript. Both demos show client-side workflows. Their screenshots provide no model benchmarks.
 
-### Installation
+## Interactive examples
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Har-dik25/PortFolio.git
-   cd PortFolio
-   ```
+The district map plots all 640 records. The homepage links to three of them using the `district` query parameter. The compact dataset preserves district code, district name, state, latitude, longitude, overall score, staffing score, infrastructure score, then the five component scores in SQL weight order (doctor gap, facility density, travel, vacancy, quality). Run `npm run render:surface` after updating the dataset to regenerate the projected chart and pin coordinates. Then run `npm run render:social`. The build recalculates all three indices from the exported components and checks their one-decimal rounding tolerance.
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+`travel.json` contains district code, road distance in kilometres and travel time in minutes in the same published order. Each of five splits holds out every fifth row, starting with offsets 0 through 4. The comparison fits a mean baseline, ordinary least squares and seven-nearest-neighbor regression on 512 rows and reports errors on the other 128. Run `node scripts/check-experiments.mjs` to reproduce split 1 and test all five splits. Modelled data can encode the generator’s assumptions. The results do not establish performance on real trips.
 
-3. **Start the local development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser to view the application with hot reloading.
+The dashboard snapshot uses the commits attributed by GitHub to Har-dik25 on the default branch of each featured repository, up to the revision pinned in `studies.ts`. To refresh it, review those revisions, update each list of UTC date and SHA pairs in newest-first order, and recount Python, JavaScript (including JSX), SQL, CSS and HTML files in the corresponding recursive Git trees. Check the displayed date and month range. File totals include collaborators. The build checks the snapshot heads against the case-study revisions.
 
-4. **Build the production static export:**
-   ```bash
-   npm run build
-   ```
-   The static production files will be output to the `./out` directory.
+Samvidhan searches selected guest excerpts by keyword and links to the relevant lines of the pinned project source. The playground also compares BM25, cosine similarity on eight hand-built concept axes and reciprocal rank fusion with k = 60. The original embedding backend runs separately. MediNote uses a fictional conversation and a preset draft with a deliberate date error. The draft lives only in component state. Neither example calls a hosted model. With JavaScript disabled, project images, technical steps, articles and source links remain available.
 
----
+To change a featured project, update the inventory, study, demo copy, note and corresponding component in `src/components/study-demo.tsx`. Regenerate the social images. Content and export checks catch duplicate slugs, missing covers, broken local URLs and base-path mistakes. The archive can keep an unavailable project with `repositoryAvailable: false`.
 
-## 🚢 GitHub Pages Deployment
+## Reproduce the additional case studies
 
-The repository is configured for automatic deployment to **GitHub Pages** via GitHub Actions:
+The project index is in `src/content/projects.ts`. `featuredOrder` selects the original three projects for the homepage, dashboard and recorded tours. The other three use `caseStudy` and `src/content/portfolio.ts`. Each source revision, focus area, example and discussion question is recorded there. Keep the six note-to-project associations, screenshots, metadata and sources current. When changing a pinned revision, check the links in the skill browser as well.
 
-1. **Automated Pipeline (`.github/workflows/deploy.yml`):**
-   - Triggers on every `git push` to the `main` branch.
-   - Installs dependencies, compiles TypeScript, and runs `next build`.
-   - Injects `.nojekyll` to prevent GitHub from ignoring `_next` asset directories.
-   - Deploys the static `./out` bundle directly to GitHub Pages.
+- The solar example uses the first 168 hourly `ssrd` values in [the north file](https://github.com/LeviAckermanZ9/solar-power-generation-forecasting/blob/96250cf00b6b86e7a429bcdf9c2a8c17d3f608b7/model/data/north/era5_raw_merged_north.csv). It predicts that input with the previous day or the prior-day average for each hour. It retains the two readings of −2 for inspection. The separate ensemble metrics come from the project configuration. Generation forecasts could not be reproduced from the available artifacts.
+- The [TruthLens attention example](https://github.com/Har-dik25/Fake-News-Detection-System/blob/ab403bdced0a7664f1cd4ade4f24337272e6589d/src/bilstm_attention.py) uses scalar identity projections and a short sequence to demonstrate pooling. No trained classifier runs in this portfolio.
+- The [OCR Studio cutoff](https://github.com/Har-dik25/OCR-Studio-Offline-Image-to-JSON-Web-App/blob/1f4ff22ee850d4a56b12de221a514b01a3ca0c28/app.py#L18-L33) is replayed at three settings. Run `node scripts/ocr-fixtures.mjs` with `OCR_TOOLS` set to a separate tools directory containing `tesseract.js@7.0.0` and `@tesseract.js-data/eng@1.0.0`. The generator uses sharp to rasterize the two test documents and Tesseract to export six results to `src/content/ocr.json`. Keep the font available and review any differences before committing generated data.
+- To refresh the downloadable document, set `BROWSER_TOOLS` to a tools directory with `playwright-core` installed and `CHROME_PATH` to a local Chrome executable. Run `node scripts/render-portfolio.mjs`. It checks the page count and detects content that would overlap the footer.
+- These generators are optional maintenance tools. The checked-in outputs ship in the static site. `npm run check:content` validates media, sample calculations and focus mappings during ordinary builds. `npm run render:social` refreshes the cover images for projects and role pages. New project artwork lives in `public/figures`.
 
-2. **Configuring GitHub Pages Settings:**
-   - Go to your repository settings: [github.com/Har-dik25/PortFolio/settings/pages](https://github.com/Har-dik25/PortFolio/settings/pages)
-   - Under **Build and deployment > Source**, select **GitHub Actions** (recommended) or choose **Deploy from a branch (`gh-pages`)**.
-   - Your site will be published at: [https://har-dik25.github.io/PortFolio/](https://har-dik25.github.io/PortFolio/)
+## Hosting
 
----
+Production builds default to `/PortFolio`. Set `NEXT_PUBLIC_BASE_PATH` to an empty string for a root-hosted site. Set `NEXT_PUBLIC_SITE_ORIGIN` to the intended HTTPS origin when changing domains. Apply these values at build time so the sitemap, canonical URLs, share images and public assets agree.
 
-## 📬 Contact & Socials
+The Pages workflow installs the lockfile, runs lint and TypeScript, builds and validates the export, then uploads `out/` through the official Pages actions. In a Git checkout, deployment is triggered by a push to `main` or a manual dispatch. Review the site and owner-supplied content before triggering publication.
 
-- **Portfolio:** [har-dik25.github.io/PortFolio](https://har-dik25.github.io/PortFolio/)
-- **Email:** [hardikkumar2583@gmail.com](mailto:hardikkumar2583@gmail.com)
-- **LinkedIn:** [linkedin.com/in/hardik8](https://www.linkedin.com/in/hardik8/)
-- **GitHub:** [github.com/Har-dik25](https://github.com/Har-dik25)
-
+The local uploads directory, nested legacy site, environment file and database stay outside the export. Only a web copy of the selected headshot is included from the uploads. The résumé choices link to the two PDFs already published in Hardik’s GitHub profile repository. No application server or database is needed for visitors.

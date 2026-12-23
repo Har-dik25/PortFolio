@@ -1,0 +1,29 @@
+[
+  {
+    "code": 21383,
+    "name": "Dhenkanal",
+    "score": 52.7,
+    "staff": 87.5,
+    "infra": 24.3,
+    "x": 133.4,
+    "y": 150.1
+  },
+  {
+    "code": 23439,
+    "name": "Indore",
+    "score": 57.4,
+    "staff": 62.7,
+    "infra": 53,
+    "x": 257.5,
+    "y": 126
+  },
+  {
+    "code": 9154,
+    "name": "Sitapur",
+    "score": 54.3,
+    "staff": 29.6,
+    "infra": 74.4,
+    "x": 383.9,
+    "y": 124.7
+  }
+]
