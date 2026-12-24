@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import { profile } from "@/content/profile";
-import { CopyEmail } from "./contact-actions";
+import { CopyEmail, ContactForm } from "./contact-actions";
 
 export function SiteFooter() {
   return (
@@ -9,26 +9,27 @@ export function SiteFooter() {
       <div className="shell">
         <section id="contact" className="contact-block" aria-labelledby="contact-title">
           <div>
-            <span className="eyebrow">Contact</span>
-            <h2 id="contact-title">Let’s build something useful.</h2>
-            <p>
-              {profile.availability || "Get in touch about my work in AI and data engineering."}
-            </p>
-          </div>
-          <div className="contact-links">
-            <div className="email-line">
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <CopyEmail email={profile.email} />
+            <h2 id="contact-title">
+              Let’s <br />
+              talk
+            </h2>
+            <p>{profile.availability}.</p>
+            <div className="contact-links">
+              <div className="email-line">
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                <CopyEmail email={profile.email} />
+              </div>
+              <div className="social-links">
+                <a href={profile.linkedin}>
+                  LinkedIn <ArrowUpRight />
+                </a>
+                <a href={profile.github}>
+                  GitHub <ArrowUpRight />
+                </a>
+              </div>
             </div>
-            <div className="social-links">
-              <a href={profile.linkedin}>
-                LinkedIn <ArrowUpRight />
-              </a>
-              <a href={profile.github}>
-                GitHub <ArrowUpRight />
-              </a>
-            </div>
           </div>
+          <ContactForm email={profile.email} />
         </section>
         <div className="footer-bottom">
           <span>

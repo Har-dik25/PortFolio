@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+
+import { asset } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, Menu, X } from "lucide-react";
 import { ThemeSwitch } from "./theme-switch";
@@ -20,6 +22,28 @@ const destinations = [
 export function SiteHeader() {
   const menu = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [onBlack, setOnBlack] = useState(false);
+  useEffect(() => {
+    if (path !== "/") return;
+    const sections = document.querySelectorAll(".motion-hero,.dark-band,.site-footer");
+    function update() {
+      setScrolled(window.scrollY > 72);
+      setOnBlack(
+        Array.from(sections).some((section) => {
+          const { top, bottom } = section.getBoundingClientRect();
+          return top <= 44 && bottom >= 44;
+        }),
+      );
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [path]);
   useEffect(() => {
     if (menu.current) menu.current.open = false;
   }, [path]);
@@ -27,22 +51,21 @@ export function SiteHeader() {
     if (menu.current) menu.current.open = false;
   }
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      data-home={path === "/"}
+      data-top={path === "/" && !scrolled}
+      data-inverse={path === "/" && (!scrolled || onBlack)}
+    >
+      <noscript>
+        <style>{'.site-header[data-home="true"]{position:absolute}'}</style>
+      </noscript>
       <div className="shell header-inner">
-        <Link prefetch={false} className="wordmark" href="/" aria-label="Hardik Choudhary, home">
-          <svg className="hc-mark" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
-            <rect width="40" height="40" rx="11" fill="var(--cta)" />
-            <path
-              d="M8 10v20M8 20h10m0-10v20m14-17a8 10 0 1 0 0 14"
-              fill="none"
-              stroke="white"
-              strokeWidth="3.4"
-              strokeLinecap="round"
-            />
+        <a className="wordmark" href={asset("/#top")} aria-label="Hardik Choudhary, home">
+          <svg viewBox="0 0 32 32" width="36" height="36" fill="currentColor" aria-hidden="true">
+            <path d="M1 5q0-3 3-3h5q3 0 3 3v5l17 10q2 1 2 4v3q0 3-3 3h-5q-3 0-3-3v-4l-8-5v9q0 3-3 3H4q-3 0-3-3ZM20 5q0-3 3-3h5q3 0 3 3v13l-11-6.5Z" />
           </svg>
-          <b>{profile.name}</b>
-          <span>.</span>
-        </Link>
+        </a>
         <nav className="desktop-nav" aria-label="Primary">
           {destinations.map((item) => (
             <Link
@@ -51,24 +74,24 @@ export function SiteHeader() {
               href={item.href}
               aria-current={path === item.href ? "page" : undefined}
             >
-              {item.label}
+              <span className="roll">
+                <span>{item.label}</span>
+                <span aria-hidden="true">{item.label}</span>
+              </span>
             </Link>
           ))}
         </nav>
         <div className="nav-actions">
           <CommandPalette />
-          <a
-            className="nav-email"
-            href={"mailto:" + profile.email}
-            aria-label="Email Hardik"
-            title={profile.email}
-          >
-            <Mail size={18} />
-          </a>
+
           <ThemeSwitch />
         </div>
         <Link prefetch={false} className="nav-resume" href="/resume/">
-          Résumé <ArrowUpRight size={15} />
+          <span className="roll">
+            <span>Résumé</span>
+            <span aria-hidden="true">Résumé</span>
+          </span>{" "}
+          <ArrowUpRight size={15} />
         </Link>
         <details
           className="mobile-menu"

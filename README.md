@@ -2,7 +2,13 @@
 
 [Live portfolio](https://har-dik25.github.io/PortFolio/) · [Projects](https://har-dik25.github.io/PortFolio/work/) · [AI playground](https://har-dik25.github.io/PortFolio/playground/) · [Recruiter overview](https://har-dik25.github.io/PortFolio/hire/) · [Portfolio PDF](https://har-dik25.github.io/PortFolio/Hardik-Choudhary-Portfolio.pdf)
 
-A static Next.js portfolio for AI and data engineering work. The home page links to eight interactive case studies, eight engineering notes and a searchable archive of 18 projects. Use Ctrl+K or Command+K to find an experiment, project, résumé or contact action. The theme follows the system until a visitor chooses a setting. Only the theme choice is stored locally.
+A static Next.js portfolio for AI and data engineering work. The home page links to eight interactive case studies, eight engineering notes and a searchable archive of 18 projects. Use Ctrl+K or Command+K to find an experiment, project, résumé or contact action. The header switch changes the light canvas to a dark theme. Only the theme choice is stored locally.
+
+## Visual design
+
+[Nixtio](https://nixtio.com/) inspired the full-screen introduction, compact navigation, motion and project grid. The portfolio uses original 3D artwork, local screen recordings and a contact form that opens an email draft. The background pauses out of view. Reduced motion uses a still image and disables the animated previews.
+
+The rendered assets are checked in. To regenerate the graphite wave, run `node scripts/render-graphite.mjs` with `FFMPEG_PATH` set to the FFmpeg executable. Omit the variable to render only the poster. Run `npm run render:social` to refresh the sharing cards.
 
 ## Explore the site
 
@@ -52,7 +58,7 @@ Open [the production preview](http://127.0.0.1:3000/PortFolio/). The preview ser
 | `src/lib/scene.ts` | Chart projection, geometry and renderers |
 | `src/content/cases.ts` | Six guest excerpts, source line numbers and keyword matching |
 | `src/content/districts.json` | Modelled data for the district map and score verification |
-| `src/app/globals.css`, `design.css`, `demos.css` | Page layout, theme tokens, responsive rules and interactive examples |
+| `src/app/globals.css`, `design.css`, `studio.css`, `demos.css` | Page layout, theme tokens, responsive rules and interactive examples |
 | `public/portrait.webp` | Approved headshot for the About page |
 | `public/figures/` | Original data figures and labeled architecture illustrations |
 | `public/screens/` | Local demo screenshots in WebP, with compact cover sizes |

@@ -12,6 +12,11 @@ export function ProjectPreview({
   project: Project;
   alternate?: { src: string; alt: string };
 }) {
+  const [tour, setTour] = useState(false);
+  function playTour() {
+    if (project.featuredOrder && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      setTour(true);
+  }
   const [second, setSecond] = useState(false);
   const media =
     second && alternate
@@ -26,10 +31,25 @@ export function ProjectPreview({
       <a
         style={{ viewTransitionName: "project-" + project.slug }}
         className="project-plate"
-        href={asset("/work/" + project.slug + "/#preview")}
+        onMouseEnter={playTour}
+        onMouseLeave={() => setTour(false)}
+        onFocus={playTour}
+        onBlur={() => setTour(false)}
+        href={asset("/work/" + project.slug + (project.featuredOrder ? "/#preview" : "/#demo"))}
         aria-label={"View preview of " + project.title}
       >
         <ProjectMedia project={media} compact />
+        {tour && !second && (
+          <video
+            className="tour-preview"
+            muted
+            autoPlay
+            playsInline
+            aria-hidden="true"
+            onEnded={() => setTour(false)}
+            src={asset("/tours/" + project.slug + ".webm")}
+          />
+        )}
       </a>
       {alternate && (
         <div
@@ -40,11 +60,11 @@ export function ProjectPreview({
           {labels.map((label, i) => (
             <button
               key={label}
+              title={label}
+              aria-label={label}
               aria-pressed={i === Number(second)}
               onClick={() => setSecond(i === 1)}
-            >
-              {label}
-            </button>
+            />
           ))}
         </div>
       )}

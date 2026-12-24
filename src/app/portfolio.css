@@ -860,15 +860,6 @@
 }
 
 /* Profile and recent work */
-.hero-copy {
-  container-type: inline-size;
-}
-.hero h1 em {
-  display: block;
-  margin-top: 0.18em;
-  font-size: min(1em, 9.75cqw);
-  letter-spacing: -0.052em;
-}
 .profile-links,
 .internship-links {
   display: flex;

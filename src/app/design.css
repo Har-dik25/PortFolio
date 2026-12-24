@@ -1,40 +1,25 @@
-/* Theme values follow the OS until the visitor chooses a theme. */
+/* Neutral canvas with optional dark surfaces. */
 :root {
-  --paper: light-dark(#fbfbfa, #101318);
-  --panel: light-dark(#fff, #181d24);
-  --ink: light-dark(#11161f, #f1f4fb);
-  --muted: light-dark(#505c6e, #b2becc);
-  --blue: light-dark(#2056ce, #91b6ff);
-  --line: light-dark(#dce1e8, #323d4b);
-  --surface: light-dark(#f0f3f8, #212a36);
-  --tint: light-dark(#ebf2ff, #1e2d48);
-  --control: light-dark(#abb7c8, #66778c);
+  color-scheme: light;
+  --paper: light-dark(#f5f5f5, #101010);
+  --panel: light-dark(#fff, #1a1a1a);
+  --ink: light-dark(#101010, #fafafa);
+  --muted: light-dark(#585858, #bababa);
+  --blue: light-dark(#1c4397, #afcbff);
+  --line: light-dark(#dedede, #343434);
+  --surface: light-dark(#eaeaea, #262626);
+  --tint: light-dark(#e1eaff, #162845);
+  --control: light-dark(#8a8a8a, #818181);
   --positive: light-dark(#13745b, #77dbc2);
-  --cta: light-dark(#2056ce, #325ed1);
-  --secondary: light-dark(#9e4121, #ffad86);
+  --cta: light-dark(#111, #2a4e92);
+  --secondary: light-dark(#5d3888, #c6b1f4);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] .show-light,
-.show-dark {
+:root:not([data-theme="dark"]) .show-dark,
+:root[data-theme="dark"] .show-light {
   display: none;
-}
-:root[data-theme="dark"] .show-dark {
-  display: block;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .show-light {
-    display: none;
-  }
-  :root:not([data-theme]) .show-dark {
-    display: block;
-  }
 }
 button:focus-visible,
 select:focus-visible,
@@ -91,11 +76,7 @@ textarea {
 .wordmark {
   font-size: 21px;
 }
-.hero {
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(24px, 4.6vw, 66px);
-  padding-block: clamp(54px, 5.6vw, 84px);
-}
+
 .availability {
   display: inline-flex;
   align-items: center;
@@ -115,18 +96,6 @@ textarea {
   margin: 0 3px;
   flex: none;
 }
-.hero h1 {
-  font-size: clamp(44px, 5.97vw, 88px);
-  letter-spacing: -0.055em;
-  line-height: 1.035;
-  font-weight: 595;
-  margin: 22px 0;
-}
-.hero-copy > p {
-  max-width: 48ch;
-  letter-spacing: -0.014em;
-  font-size: clamp(16px, 1.37vw, 19px);
-}
 .hero-figure {
   padding-top: 16px;
 }
@@ -137,14 +106,6 @@ textarea {
   );
   background-size: 15px 15px;
   padding: 0;
-}
-:root[data-theme="dark"] .hero-plot {
-  filter: invert(1) hue-rotate(180deg) brightness(1.55);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .hero-plot {
-    filter: invert(1) hue-rotate(180deg) brightness(1.55);
-  }
 }
 .plot-title {
   position: absolute;
@@ -437,9 +398,6 @@ textarea {
   .plot-controls b {
     font-size: 12px;
   }
-  .hero-actions {
-    gap: 8px 15px;
-  }
   .project-actions {
     gap: 4px 16px;
   }
@@ -492,20 +450,9 @@ textarea {
   }
 }
 @media (max-width: 700px) {
-  .hero,
   .personal-intro {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
-  }
-  .hero {
-    padding: 40px 0 22px;
-  }
-  .hero h1 {
-    font-size: clamp(40px, 11.9vw, 66px);
-    margin: 17px 0;
-  }
-  .hero-copy > p {
-    font-size: 16px;
   }
   .availability {
     font-size: 13px;

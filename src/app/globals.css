@@ -1,7 +1,6 @@
 @import "tailwindcss" source("../");
 
 :root {
-  color-scheme: light;
   --gutter: clamp(20px, 5.5vw, 80px);
 }
 @theme inline {
@@ -159,14 +158,7 @@ svg.lucide {
 .mobile-menu {
   display: none;
 }
-.hero {
-  min-height: 445px;
-  display: grid;
-  grid-template-columns: 1.04fr 1fr;
-  align-items: center;
-  gap: clamp(30px, 5vw, 80px);
-  padding-block: clamp(48px, 4.8vw, 72px);
-}
+
 .eyebrow,
 .kicker,
 .period,
@@ -189,25 +181,6 @@ svg.lucide {
   width: 23px;
   height: 2px;
   background: var(--blue);
-}
-.hero h1 {
-  margin: 18px 0 18px;
-}
-.hero h1 em {
-  color: var(--blue);
-  font-style: normal;
-}
-.hero-copy > p {
-  font-size: clamp(16px, 1.32vw, 18px);
-  max-width: 47ch;
-  line-height: 1.58;
-}
-.hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px 25px;
-  margin-top: 26px;
 }
 .primary-action,
 .quiet-action,
@@ -232,8 +205,8 @@ svg.lucide {
   border-radius: 8px;
 }
 .primary-action:hover {
-  background: #1848a8;
-  border-color: #1848a8;
+  background: color-mix(in srgb, var(--cta), black 18%);
+  border-color: transparent;
   color: white;
 }
 .primary-action svg,
@@ -850,9 +823,6 @@ svg.lucide {
   color: var(--blue);
 }
 @media (max-width: 940px) {
-  .hero {
-    gap: 20px;
-  }
   .archive-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -877,18 +847,6 @@ svg.lucide {
     padding: 0 10px;
     gap: 5px;
   }
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding: 44px 0 28px;
-    gap: 32px;
-  }
-  .hero h1 {
-    font-size: clamp(45px, 9vw, 62px);
-  }
-  .hero-copy > p {
-    max-width: 49ch;
-  }
   .hero-figure {
     width: min(100%, 460px);
     justify-self: center;
@@ -896,9 +854,6 @@ svg.lucide {
   }
   .hero-figure figcaption {
     margin-top: 6px;
-  }
-  .hero-actions {
-    margin-top: 20px;
   }
   .lead,
   .secondary-work,
@@ -990,9 +945,6 @@ svg.lucide {
   .long-label {
     display: none;
   }
-  .hero-actions {
-    gap: 12px 18px;
-  }
   .work-section h2 {
     font-size: clamp(27px, 8.4vw, 34px);
   }
@@ -1010,9 +962,6 @@ svg.lucide {
   }
   .wordmark {
     font-size: 17px;
-  }
-  .hero-actions {
-    gap: 8px 14px;
   }
   .primary-action {
     padding-inline: 12px;

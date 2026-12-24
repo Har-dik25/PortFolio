@@ -6,7 +6,7 @@ await mkdir("public/social", { recursive: true });
 const cards = [
   {
     slug: "home",
-    title: ["Hi, I’m Hardik.", "AI & data tools."],
+    title: ["Hardik", "Choudhary"],
     subtitle: "AI & Data Engineering",
     image: "/figures/gap-distribution.svg",
   },
@@ -52,15 +52,29 @@ const cards = [
     image: "/portrait.webp",
   },
 ];
+const wave = await sharp("public/figures/graphite.webp")
+  .resize(1200, 128, { fit: "fill" })
+  .png()
+  .toBuffer();
+const mark = await sharp("public/favicon.svg", { density: 240 }).resize(40, 40).png().toBuffer();
+const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 for (const card of cards) {
-  const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
-  const label = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#fafaf8"/><text x="58" y="84" font-family="sans-serif" font-weight="bold" font-size="30" fill="#17191c">Hardik Choudhary.</text><path d="M58 111H1142" stroke="#cbd1d6"/><text x="60" y="225" font-size="20" font-family="monospace" fill="#2458c6">${escape(card.subtitle.toUpperCase())}</text>${card.title.map((line, i) => `<text x="56" y="${322 + i * 72}" font-family="sans-serif" font-weight="bold" font-size="58" fill="${i ? "#2458c6" : "#17191c"}">${escape(line)}</text>`).join("")}</svg>`;
+  const label = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2=".9" y2=".7"><stop stop-color="#101418"/><stop offset=".5" stop-color="#090b0c"/><stop offset="1" stop-color="#020304"/></linearGradient></defs>
+ <rect width="1200" height="630" fill="url(#sky)"/>
+ <g font-family="Arial,sans-serif"><text x="112" y="80" font-weight="bold" font-size="30" fill="white">Hardik Choudhary</text>
+ <text x="62" y="207" font-size="20" letter-spacing="2" fill="#cdd6e1">${escape(card.subtitle.toUpperCase())}</text>
+ ${card.title.map((line, i) => `<text x="58" y="${301 + i * 73}" font-size="58" letter-spacing="-1.5" fill="white">${escape(line)}</text>`).join("")}
+ </g><rect x="665" y="95" width="480" height="340" rx="23" fill="#f5f5f5"/></svg>`;
   const figure = await sharp(await readFile("public" + card.image))
-    .resize(490, 350, { fit: "contain", background: "#fafaf8" })
+    .resize(454, 316, { fit: "contain", background: "#f5f5f5" })
     .png()
     .toBuffer();
   await sharp(Buffer.from(label))
-    .composite([{ input: figure, left: 660, top: 180 }])
+    .composite([
+      { input: mark, left: 58, top: 49 },
+      { input: figure, left: 678, top: 107 },
+      { input: wave, left: 0, top: 502 },
+    ])
     .png({ palette: true })
     .toFile("public/social/" + card.slug + ".png");
 }

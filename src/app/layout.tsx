@@ -8,6 +8,7 @@ import "./globals.css";
 import "./design.css";
 import "./navigation.css";
 import "./portfolio.css";
+import "./studio.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
