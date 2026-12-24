@@ -7,7 +7,7 @@ import { Share } from "@/components/share";
 import { evidence } from "@/content/portfolio";
 import { caseStudies, selectedWork } from "@/content/projects";
 import { studies } from "@/content/studies";
-import { ProjectMedia } from "@/components/project-media";
+import { ProjectCover, ProjectMedia } from "@/components/project-media";
 import { asset, pageMeta } from "@/lib/site";
 
 import { StudyDemo } from "@/components/study-demo";
@@ -98,21 +98,26 @@ export default async function StudyPage({ params }: Props) {
       <Link className="back-link" href="/work/">
         <ArrowLeft /> Project archive
       </Link>
-      <header className="page-intro">
-        <span className="eyebrow with-line">{project.discipline}</span>
-        <h1>{project.title}</h1>
-        <p>{project.summary}</p>
-        <div className="project-actions">
-          <a className="text-link enhance" href="#demo">
-            {demos[slug].action} <ArrowRight />
-          </a>
-          <a className="quiet-action" href={project.repository}>
-            View code <ArrowUpRight />
-          </a>
-          <a className="quiet-action" href="#film">
-            Watch 60s tour
-          </a>
-          <Share />
+      <header className="page-intro study-intro">
+        <div>
+          <span className="eyebrow with-line">{project.discipline}</span>
+          <h1>{project.title}</h1>
+          <p>{project.summary}</p>
+          <div className="project-actions">
+            <a className="text-link enhance" href="#demo">
+              {demos[slug].action} <ArrowRight />
+            </a>
+            <a className="quiet-action" href={project.repository}>
+              View code <ArrowUpRight />
+            </a>
+            <a className="quiet-action" href="#film">
+              Watch 60s tour
+            </a>
+            <Share />
+          </div>
+        </div>
+        <div className="study-cover" style={{ viewTransitionName: "project-" + project.slug }}>
+          <ProjectCover project={project} placement="study" />
         </div>
       </header>
       <dl className="study-facts">
@@ -134,13 +139,9 @@ export default async function StudyPage({ params }: Props) {
         </div>
       </dl>
       <StudyDemo project={project} />
-      <figure
-        id="preview"
-        className="study-media"
-        style={{ viewTransitionName: "project-" + slug }}
-      >
-        {project.cover && (
-          <ExpandImage src={asset(project.cover.src)} alt={project.cover.alt}>
+      <figure id="preview" className="study-media">
+        {project.preview && (
+          <ExpandImage src={asset(project.preview.src)} alt={project.preview.alt}>
             <ProjectMedia project={project} />
           </ExpandImage>
         )}
@@ -173,7 +174,7 @@ export default async function StudyPage({ params }: Props) {
               controls
               playsInline
               preload="none"
-              poster={asset(project.cover!.small || project.cover!.src)}
+              poster={asset(project.preview!.small || project.preview!.src)}
               src={asset("/tours/" + slug + ".webm")}
               width="1360"
               height="860"

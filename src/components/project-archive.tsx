@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { categories, projects } from "@/content/projects";
-import { ProjectMedia } from "./project-media";
+import { ProjectCover } from "./project-media";
 
 function subscribe(listener: () => void) {
   window.addEventListener("popstate", listener);
@@ -76,7 +76,18 @@ export function ProjectArchive() {
         <div className="archive-grid">
           {visible.map((p) => (
             <article key={p.slug} className="archive-card">
-              {p.cover && <ProjectMedia project={p} compact />}
+              {p.featuredOrder || p.caseStudy ? (
+                <Link
+                  className="archive-cover"
+                  aria-label={"Open " + p.title}
+                  prefetch={false}
+                  href={"/work/" + p.slug + "/"}
+                >
+                  <ProjectCover project={p} />
+                </Link>
+              ) : (
+                <ProjectCover project={p} />
+              )}
               <div className="archive-body">
                 <span className="kicker">
                   {categories[p.categories[0]]}

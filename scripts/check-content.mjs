@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { projects, selectedWork, caseStudies, categories } from "../src/content/projects.ts";
+import {
+  projectCoverPath,
+  projects,
+  selectedWork,
+  caseStudies,
+  categories,
+} from "../src/content/projects.ts";
 import { studies } from "../src/content/studies.ts";
 import { resumes, credentials } from "../src/content/profile.ts";
 
@@ -33,23 +39,29 @@ assert.deepEqual(
   [1, 2, 3],
 );
 for (const project of projects) {
+  assert(project.coverAlt.trim(), project.slug + " needs a cover description");
+  for (const small of [false, true]) {
+    const file = "public" + projectCoverPath(project.slug, small);
+    assert(existsSync(file), file);
+  }
+  if (project.caseStudy) assert(project.preview, project.slug);
   assert.match(project.slug, /^[a-z0-9-]+$/);
   assert(project.summary.trim() && project.title.trim() && project.stack.length);
   assert(
     project.categories.length && project.categories.every((c) => Object.hasOwn(categories, c)),
   );
   assert.equal(new URL(project.repository).protocol, "https:");
-  if (project.featuredOrder) assert(studies[project.slug] && project.cover, project.slug);
-  if (project.cover) {
-    assert(existsSync("public" + project.cover.src), project.cover.src);
-    if (project.cover.small)
-      assert(existsSync("public" + project.cover.small), project.cover.small);
+  if (project.featuredOrder) assert(studies[project.slug] && project.preview, project.slug);
+  if (project.preview) {
+    assert(existsSync("public" + project.preview.src), project.preview.src);
+    if (project.preview.small)
+      assert(existsSync("public" + project.preview.small), project.preview.small);
     const detail = studies[project.slug]?.walkthrough;
     if (detail) {
       assert(existsSync("public" + detail.src), detail.src);
       assert(existsSync("public" + detail.architecture), detail.architecture);
     }
-    assert(project.cover.alt && project.cover.width > 0 && project.cover.height > 0);
+    assert(project.preview.alt && project.preview.width > 0 && project.preview.height > 0);
   }
 }
 for (const url of [...resumes.map((r) => r.href), ...credentials.map((c) => c.url)])

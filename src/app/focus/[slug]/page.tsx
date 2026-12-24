@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { FocusLinks } from "@/components/focus-links";
 import { Share } from "@/components/share";
-import { ProjectMedia } from "@/components/project-media";
+import { ProjectCover } from "@/components/project-media";
 import { tracks, details } from "@/content/portfolio";
 import { caseStudies } from "@/content/projects";
 import { studies } from "@/content/studies";
@@ -54,23 +54,12 @@ export default async function Focus(props: Args) {
             note = notes.find((n) => n.project === slug)!;
           return (
             <article key={slug} data-project={slug}>
-              <Link className="route-image" href={"/work/" + slug + "/"}>
-                <ProjectMedia
-                  project={
-                    p.cover
-                      ? p
-                      : {
-                          ...p,
-                          cover: {
-                            src: "/figures/" + slug + ".svg",
-                            alt: p.title + " experiment",
-                            width: 740,
-                            height: 430,
-                          },
-                        }
-                  }
-                  compact
-                />
+              <Link
+                aria-label={"Read the " + p.title + " case study"}
+                className="route-image"
+                href={"/work/" + slug + "/"}
+              >
+                <ProjectCover project={p} />
               </Link>
               <span className="kicker">{studies[slug]?.role ?? details[slug].role}</span>
               <h2>

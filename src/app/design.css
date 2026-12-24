@@ -539,14 +539,10 @@ textarea {
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .project-plate picture,
   .notes-list svg,
   .text-link svg,
   .pin-core {
     transition: transform 0.25s ease-out;
-  }
-  .project-plate:hover picture {
-    transform: scale(1.025);
   }
   .notes-list a:hover svg {
     transform: translate(3px, -3px);

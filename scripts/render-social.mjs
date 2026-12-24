@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { mkdir, readFile } from "node:fs/promises";
-import { selectedWork } from "../src/content/projects.ts";
+import { projectCoverPath, selectedWork } from "../src/content/projects.ts";
 
 await mkdir("public/social", { recursive: true });
 const cards = [
@@ -25,13 +25,13 @@ const cards = [
     subtitle,
     image: ["ai", "analytics", "engineering"].includes(slug)
       ? "/portrait.webp"
-      : "/figures/" + slug + ".svg",
+      : projectCoverPath(slug, true),
   })),
   ...selectedWork.map((p) => ({
     slug: p.slug,
     title: p.slug === "rural-healthcare" ? ["Rural Healthcare", "Access Gap Mapper"] : [p.title],
     subtitle: p.discipline,
-    image: p.cover.src,
+    image: projectCoverPath(p.slug, true),
   })),
   {
     slug: "playground",

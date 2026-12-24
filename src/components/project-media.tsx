@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { asset } from "@/lib/site";
-import type { Project } from "@/content/projects";
+import { projectCoverPath, type Project } from "@/content/projects";
 
 export function ProjectMedia({
   project,
@@ -9,7 +9,7 @@ export function ProjectMedia({
   project: Project;
   compact?: boolean;
 }) {
-  const media = project.cover;
+  const media = project.preview;
   if (!media) return null;
   return (
     <picture className={compact && media.src.endsWith(".webp") ? "screen-frame" : undefined}>
@@ -29,6 +29,41 @@ export function ProjectMedia({
         width={media.width}
         height={media.height}
         alt={media.alt}
+      />
+    </picture>
+  );
+}
+
+type CoverPlacement = "featured" | "catalog" | "study";
+
+const sizes: Record<CoverPlacement, string> = {
+  featured: "(max-width: 700px) 88vw, (max-width: 2200px) 44vw, 872px",
+  catalog: "(max-width: 700px) 90vw, (max-width: 940px) 44vw, (max-width: 1350px) 30vw, 388px",
+  study: "(max-width: 840px) 90vw, (max-width: 1350px) 42vw, 540px",
+};
+
+export function ProjectCover({
+  project,
+  placement = "catalog",
+}: {
+  project: Project;
+  placement?: CoverPlacement;
+}) {
+  const large = asset(projectCoverPath(project.slug));
+  const small = asset(projectCoverPath(project.slug, true));
+  return (
+    <picture className="project-cover">
+      <source
+        type="image/webp"
+        srcSet={small + " 720w, " + large + " 1320w"}
+        sizes={sizes[placement]}
+      />
+      <Image
+        src={large}
+        width={1320}
+        height={880}
+        alt={project.coverAlt}
+        loading={placement === "study" ? "eager" : "lazy"}
       />
     </picture>
   );

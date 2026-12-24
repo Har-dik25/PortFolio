@@ -478,51 +478,26 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  aspect-ratio: 1.4;
-  border-radius: 0;
-  background: linear-gradient(130deg, #9799ed, #efdbce);
+  aspect-ratio: 3 / 2;
+  background: var(--surface);
 }
-.project-grid > .project-card:nth-child(2) .project-plate {
-  background: linear-gradient(145deg, #1b1a21, #655562);
-}
-.project-grid > .project-card:nth-child(3) .project-plate {
-  background: linear-gradient(145deg, #c2cfd6, #fbf7ed);
-}
-.project-grid > .project-card:nth-child(4) .project-plate {
-  background: linear-gradient(145deg, #b4b4a9, #655d58);
-}
-.project-grid > .project-card:nth-child(5) .project-plate {
-  background: linear-gradient(125deg, #c3dddf, #93bfd7);
-}
-.project-grid > .project-card:nth-child(6) .project-plate {
-  background: linear-gradient(145deg, #2d3dc4, #6981fd);
-}
-.project-grid > .project-card:nth-child(7) .project-plate {
-  background: linear-gradient(150deg, #eed5b8, #e69769);
-}
-.project-grid > .project-card:nth-child(8) .project-plate {
-  background: linear-gradient(120deg, #073241, #689f9c);
-}
-.project-grid .project-plate picture,
+.project-grid .project-plate picture:not(.project-cover),
 .tour-preview {
-  width: 89%;
+  width: 94%;
   padding: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 15px 40px #0002;
-  transition: transform 0.85s var(--spring);
+  box-shadow: 0 12px 32px #0002;
 }
 .project-grid .project-image {
   width: 100%;
   height: auto;
 }
-.project-grid .project-plate:hover picture {
-  transform: scale(1.05);
-}
 .tour-preview {
   position: absolute;
   inset: 0;
   margin: auto;
+  max-height: 94%;
   object-fit: contain;
   background: #fff;
   animation: enter-film 0.4s both;

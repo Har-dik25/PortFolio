@@ -347,18 +347,59 @@ svg.lucide {
   border: 1px solid #cfd6df;
   border-radius: 7px;
 }
-.archive-card picture {
+.project-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--surface);
+}
+.project-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.archive-cover,
+.archive-card > .project-cover {
+  flex: none;
+}
+.archive-cover:focus-visible,
+.route-image:focus-visible {
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  a .project-cover img {
+    transition: transform 0.85s var(--spring);
+  }
+  a:is(:hover, :focus-visible) .project-cover img {
+    transform: scale(1.045);
+  }
+}
+.study-intro {
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  min-height: 0;
-  padding-block: 0;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
-  aspect-ratio: 16/10;
-  background: #e7ebef;
+  gap: clamp(26px, 4vw, 70px);
 }
-.archive-card picture:not(.screen-frame) {
-  background: #dce7e1;
+.study-intro h1 {
+  font-size: clamp(42px, 4vw, 65px);
+  line-height: 1.04;
 }
+.study-cover {
+  overflow: hidden;
+  border-radius: clamp(14px, 1.5vw, 22px);
+}
+@media (max-width: 840px) {
+  .study-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .study-intro h1 {
+    font-size: clamp(36px, 7.6vw, 56px);
+  }
+}
+
 .project-copy {
   padding: clamp(24px, 3.4vw, 48px);
   display: flex;

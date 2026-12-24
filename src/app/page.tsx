@@ -33,19 +33,7 @@ function SelectedProject({ project }: { project: Project }) {
         </Link>
       </h3>
       <ProjectPreview
-        project={
-          project.cover
-            ? project
-            : {
-                ...project,
-                cover: {
-                  src: "/figures/" + project.slug + ".svg",
-                  alt: project.title + " experiment",
-                  width: 740,
-                  height: 430,
-                },
-              }
-        }
+        project={project}
         alternate={detail ? { src: detail.src, alt: detail.alt } : undefined}
       />
       <div className="project-copy">

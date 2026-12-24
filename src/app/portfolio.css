@@ -160,22 +160,12 @@
 }
 .route-image {
   background: var(--surface);
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  display: grid;
-  aspect-ratio: 1.72;
-  border: 1px solid var(--line);
+  display: block;
   margin-bottom: 24px;
 }
-.route-image picture,
-.route-image .project-image,
-.route-image .screen-frame {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  min-height: 0;
-  padding: 0;
-}
+
 .route-grid h2,
 .skills-browser h3,
 .talk-slide h2 {

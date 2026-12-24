@@ -17,12 +17,19 @@ export type Project = {
   featuredOrder?: number;
   caseStudy?: boolean;
   discipline?: string;
-  cover?: { src: string; alt: string; width: number; height: number; small?: string };
+  coverAlt: string;
+  preview?: { src: string; alt: string; width: number; height: number; small?: string };
 };
+
+// Illustrative artwork is separate from the actual product screenshots and charts.
+export function projectCoverPath(slug: string, small = false) {
+  return "/covers/" + slug + (small ? "-720" : "") + ".webp";
+}
 
 export const projects: Project[] = [
   {
     slug: "rural-healthcare",
+    coverAlt: "A winding dirt road through fields leads to a rural clinic and an ambulance.",
     title: "Rural Healthcare Access Gap Mapper",
     summary:
       "Mapping gaps in staffing, facilities and travel access across rural India to help planners compare districts.",
@@ -32,7 +39,7 @@ export const projects: Project[] = [
     collaboration: "unconfirmed",
     featuredOrder: 1,
     discipline: "Geospatial analytics",
-    cover: {
+    preview: {
       src: "/figures/rural-healthcare.svg",
       alt: "District centroids from the project dataset, shaded by Access Gap Index.",
       width: 740,
@@ -41,6 +48,8 @@ export const projects: Project[] = [
   },
   {
     slug: "samvidhan-ai",
+    coverAlt:
+      "Brass scales beside leather-bound law books, with the Indian flag in the background.",
     title: "Samvidhan AI",
     summary:
       "Find passages in Indian law with hybrid search and trace each excerpt back to its source.",
@@ -59,7 +68,7 @@ export const projects: Project[] = [
     collaboration: "unconfirmed",
     featuredOrder: 2,
     discipline: "Information retrieval",
-    cover: {
+    preview: {
       src: "/screens/precedents.webp",
       small: "/screens/precedents-720.webp",
       alt: "Samvidhan AI’s precedent graph with connected case nodes and a detail panel for the selected case.",
@@ -69,6 +78,7 @@ export const projects: Project[] = [
   },
   {
     slug: "medinote",
+    coverAlt: "A stethoscope and pen on a clipboard in a sunlit clinic.",
     title: "MediNote",
     summary:
       "Review a draft clinical note alongside a consultation transcript in this documentation prototype.",
@@ -78,7 +88,7 @@ export const projects: Project[] = [
     collaboration: "unconfirmed",
     featuredOrder: 3,
     discipline: "Clinical documentation",
-    cover: {
+    preview: {
       src: "/screens/draft.webp",
       small: "/screens/draft-720.webp",
       alt: "MediNote’s synthetic example with a transcript beside an unapproved draft in four sections.",
@@ -88,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     slug: "zippto-night-owl",
+    coverAlt: "A scooter rider carrying an orange delivery bag on a wet street at night.",
     title: "Zippto Night Owl",
     summary:
       "Compare free delivery with a ₹25 fee across 42,000 assigned users. Orders rose 14.9%, while night contribution fell ₹12.48 per user.",
@@ -97,7 +108,7 @@ export const projects: Project[] = [
     stack: ["SQL", "DuckDB", "Python", "Streamlit", "Plotly"],
     repository: "https://github.com/Har-dik25/zippto-night-owl-analytics",
     collaboration: "unconfirmed",
-    cover: {
+    preview: {
       src: "/figures/zippto-night-owl.svg",
       alt: "The estimated order increase falls from 29 per 1,000 users in week one to nearly zero by week eight.",
       width: 740,
@@ -106,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     slug: "appointment-attendance",
+    coverAlt: "One orange chair among empty green seats in a clinic waiting room.",
     title: "Appointment attendance",
     summary:
       "Evaluate missed appointments on 16,579 held-out records from Brazil and explore the trade-off between precision and recall.",
@@ -115,7 +127,7 @@ export const projects: Project[] = [
     stack: ["Python", "scikit-learn", "pandas", "Streamlit"],
     repository: "https://github.com/Har-dik25/Hospital-Appointment-No-Show-Prediction",
     collaboration: "unconfirmed",
-    cover: {
+    preview: {
       src: "/figures/appointment-attendance.svg",
       alt: "Held-out appointments grouped by attendance and model flag.",
       width: 740,
@@ -124,6 +136,13 @@ export const projects: Project[] = [
   },
   {
     slug: "fake-news-detection",
+    coverAlt: "A magnifying glass enlarges a crowd photograph in a newspaper.",
+    preview: {
+      src: "/figures/fake-news-detection.svg",
+      alt: "An example of attention weights across words in a headline.",
+      width: 740,
+      height: 430,
+    },
     title: "TruthLens AI",
     caseStudy: true,
     discipline: "Sequence modelling",
@@ -135,6 +154,7 @@ export const projects: Project[] = [
   },
   {
     slug: "shopwave-agent",
+    coverAlt: "A customer support headset around a parcel on a warehouse conveyor.",
     title: "ShopWave",
     summary: "Route support tickets through rules, tool calls and a reviewable decision log.",
     categories: ["systems"],
@@ -144,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     slug: "market-sentiment",
+    coverAlt: "A financial newspaper in front of a market price chart.",
     title: "Algorithmic Market Sentiment Platform",
     summary:
       "Compare financial news embeddings with price movements in a searchable research console.",
@@ -163,6 +184,13 @@ export const projects: Project[] = [
   },
   {
     slug: "ocr-studio",
+    coverAlt: "A scanner casts a blue beam across a printed page.",
+    preview: {
+      src: "/figures/ocr-studio.svg",
+      alt: "A document sample and the text extracted from it.",
+      width: 740,
+      height: 430,
+    },
     title: "OCR Studio",
     caseStudy: true,
     discipline: "Document processing",
@@ -174,6 +202,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hitcast-spotify",
+    coverAlt: "A turntable stylus on the grooves of a bright orange vinyl record.",
     title: "HitCast",
     summary: "Explore how Spotify audio features relate to a track’s popularity using regression.",
     categories: ["data", "ai"],
@@ -183,6 +212,7 @@ export const projects: Project[] = [
   },
   {
     slug: "transport-delay",
+    coverAlt: "A city bus at a red light on a rainy New York street.",
     title: "TransitAI",
     summary:
       "Explore how weather and events affect predicted delays in simulated New York bus trips.",
@@ -193,6 +223,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hrms",
+    coverAlt: "An employee badge at a contactless office entrance.",
     title: "Nexus HR Core",
     summary: "Manage attendance, leave requests and employee records in role-specific workspaces.",
     categories: ["systems"],
@@ -222,6 +253,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ums-replica",
+    coverAlt: "Students crossing a courtyard toward a red brick university building.",
     title: "CampusFlow",
     summary: "A university management system for course records, timetables and student services.",
     categories: ["systems"],
@@ -231,6 +263,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-traffic-congestion",
+    coverAlt: "An overhead view of queued traffic and open lanes at a city intersection.",
     title: "AI Traffic Congestion Analysis",
     summary:
       "Explore historical traffic patterns and predict congestion levels with a cloud-based model.",
@@ -241,6 +274,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gemini-ocr-azure",
+    coverAlt: "Sheets of paper floating above a folder against a blue sky.",
     title: "Gemini OCR on Azure",
     summary:
       "Extract text from images and PDFs through a serverless document-processing interface.",
@@ -251,6 +285,13 @@ export const projects: Project[] = [
   },
   {
     slug: "solar-forecasting",
+    coverAlt: "Sunlight breaking through storm clouds above a field of solar panels.",
+    preview: {
+      src: "/figures/solar-forecasting.svg",
+      alt: "Hourly solar radiation and a baseline based on the previous hour.",
+      width: 740,
+      height: 430,
+    },
     title: "Solar Power Generation Forecasting",
     caseStudy: true,
     discipline: "Time series",
@@ -263,6 +304,7 @@ export const projects: Project[] = [
   },
   {
     slug: "genai-doc-demistifier",
+    coverAlt: "A yellow ribbon marks a passage in a thick stack of reports.",
     repositoryAvailable: false,
     title: "GenAI Document Demystifier",
     summary: "Explore dense documents through summarization and question answering.",
@@ -273,6 +315,7 @@ export const projects: Project[] = [
   },
   {
     slug: "kaggle-backpack",
+    coverAlt: "An orange backpack with a price tag alongside green and navy models.",
     title: "Kaggle Backpack Price Prediction",
     summary: "Compare engineered features and regression models for tabular price prediction.",
     categories: ["data", "ai"],

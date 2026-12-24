@@ -157,22 +157,7 @@ export function Interview() {
           </details>
         </div>
         <div>
-          <ProjectMedia
-            compact
-            project={
-              p.cover
-                ? p
-                : {
-                    ...p,
-                    cover: {
-                      src: "/figures/" + id + ".svg",
-                      width: 740,
-                      height: 430,
-                      alt: p.title + " sample",
-                    },
-                  }
-            }
-          />
+          <ProjectMedia compact project={p} />
           <span className="kicker">Discussion question</span>
           <h3>{f.question}</h3>
         </div>

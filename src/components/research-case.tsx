@@ -1,3 +1,4 @@
+import { ProjectCover } from "./project-media";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { details, order } from "@/content/portfolio";
@@ -27,20 +28,25 @@ export function ResearchCase({ project: p }: { project: Project }) {
         <ArrowLeft />
         Project archive
       </Link>
-      <header className="page-intro">
-        <span className="eyebrow with-line">{p.discipline}</span>
-        <h1>{p.title}</h1>
-        <p>{p.summary}</p>
-        <div className="project-actions">
-          <a className="primary-action" href="#demo">
-            Try the experiment ↓
-          </a>
-          {p.slug === "zippto-night-owl" && (
-            <a className="text-link" href={base + "Zippto-Night-Owl-Report.pdf"}>
-              Read the report <ArrowUpRight />
+      <header className="page-intro study-intro">
+        <div>
+          <span className="eyebrow with-line">{p.discipline}</span>
+          <h1>{p.title}</h1>
+          <p>{p.summary}</p>
+          <div className="project-actions">
+            <a className="primary-action" href="#demo">
+              Try the experiment ↓
             </a>
-          )}
-          <Share />
+            {p.slug === "zippto-night-owl" && (
+              <a className="text-link" href={base + "Zippto-Night-Owl-Report.pdf"}>
+                Read the report <ArrowUpRight />
+              </a>
+            )}
+            <Share />
+          </div>
+        </div>
+        <div className="study-cover" style={{ viewTransitionName: "project-" + p.slug }}>
+          <ProjectCover project={p} placement="study" />
         </div>
       </header>
       <dl className="study-facts">

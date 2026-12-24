@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { asset } from "@/lib/site";
 import type { Project } from "@/content/projects";
-import { ProjectMedia } from "./project-media";
+import { ProjectCover, ProjectMedia } from "./project-media";
 
 export function ProjectPreview({
   project,
@@ -12,62 +12,83 @@ export function ProjectPreview({
   project: Project;
   alternate?: { src: string; alt: string };
 }) {
+  const [slide, setSlide] = useState(0);
   const [tour, setTour] = useState(false);
-  function playTour() {
-    if (project.featuredOrder && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      setTour(true);
-  }
-  const [second, setSecond] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const shouldPlay = !!project.featuredOrder && (hovered || focused) && slide === 0;
+
+  // A short delay lets visitors scan the cover grid without loading every video.
+  useEffect(() => {
+    if (!shouldPlay || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setTour(true), 600);
+    return () => window.clearTimeout(timer);
+  }, [shouldPlay]);
+  const labels = alternate
+    ? project.slug === "samvidhan-ai"
+      ? ["Cover", "Precedent graph", "Comparison"]
+      : ["Cover", "Draft note", "Review editor"]
+    : ["Cover", project.slug === "rural-healthcare" ? "District map" : "Experiment diagram"];
   const media =
-    second && alternate
-      ? { ...project, cover: { ...alternate, width: 1440, height: 900 } }
+    slide === 2 && alternate
+      ? { ...project, preview: { ...alternate, width: 1440, height: 900 } }
       : project;
-  const labels =
-    project.slug === "samvidhan-ai"
-      ? ["Precedent graph", "Comparison"]
-      : ["Draft note", "Review editor"];
+  const target = slide === 0 ? "" : project.featuredOrder ? "#preview" : "#demo";
   return (
     <div className="project-visual">
       <a
         style={{ viewTransitionName: "project-" + project.slug }}
         className="project-plate"
-        onMouseEnter={playTour}
-        onMouseLeave={() => setTour(false)}
-        onFocus={playTour}
-        onBlur={() => setTour(false)}
-        href={asset("/work/" + project.slug + (project.featuredOrder ? "/#preview" : "/#demo"))}
-        aria-label={"View preview of " + project.title}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setHovered(true);
+        }}
+        onPointerLeave={() => {
+          setHovered(false);
+          setTour(false);
+        }}
+        onFocus={(e) => {
+          if (e.currentTarget.matches(":focus-visible")) setFocused(true);
+        }}
+        onBlur={() => {
+          setFocused(false);
+          setTour(false);
+        }}
+        href={asset("/work/" + project.slug + "/" + target)}
+        aria-label={(slide === 0 ? "Read case study for " : "View preview of ") + project.title}
       >
-        <ProjectMedia project={media} compact />
-        {tour && !second && (
+        {slide === 0 ? (
+          <ProjectCover project={project} placement="featured" />
+        ) : (
+          <ProjectMedia project={media} compact />
+        )}
+        {tour && shouldPlay && (
           <video
             className="tour-preview"
             muted
             autoPlay
             playsInline
             aria-hidden="true"
+            onError={() => setTour(false)}
             onEnded={() => setTour(false)}
             src={asset("/tours/" + project.slug + ".webm")}
           />
         )}
       </a>
-      {alternate && (
-        <div
-          className="preview-toggle enhance"
-          role="group"
-          aria-label={project.title + " screenshots"}
-        >
-          {labels.map((label, i) => (
-            <button
-              key={label}
-              title={label}
-              aria-label={label}
-              aria-pressed={i === Number(second)}
-              onClick={() => setSecond(i === 1)}
-            />
-          ))}
-        </div>
-      )}
+      <div className="preview-toggle enhance" role="group" aria-label={project.title + " images"}>
+        {labels.map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            title={label}
+            aria-label={label}
+            aria-pressed={i === slide}
+            onClick={() => {
+              setTour(false);
+              setSlide(i);
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }
