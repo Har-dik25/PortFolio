@@ -93,7 +93,11 @@ export default async function StudyPage({ params }: Props) {
     study = studies[slug],
     next = selectedWork[index + 1] ?? caseStudies.find((p) => p.slug === "zippto-night-owl")!;
   return (
-    <article className="shell subpage case-study" data-project={slug}>
+    <article
+      className="shell subpage case-study"
+      data-project={slug}
+      data-category={project.categories[0]}
+    >
       <ReadingProgress />
       <Link className="back-link" href="/work/">
         <ArrowLeft /> Project archive

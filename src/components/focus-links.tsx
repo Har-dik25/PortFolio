@@ -11,6 +11,7 @@ export function FocusLinks({ current = "" }: { current?: string }) {
           prefetch={false}
           aria-current={t.slug === current ? "page" : undefined}
           key={t.slug}
+          data-category={t.category}
           href={"/focus/" + t.slug + "/"}
         >
           {t.label}

@@ -50,6 +50,7 @@ export function ProjectArchive() {
           {Object.entries({ "": "All work", ...categories }).map(([key, label]) => (
             <button
               key={key}
+              data-category={key || undefined}
               type="button"
               aria-pressed={category === key}
               onClick={() => update({ category: key })}
@@ -75,7 +76,7 @@ export function ProjectArchive() {
       {visible.length ? (
         <div className="archive-grid">
           {visible.map((p) => (
-            <article key={p.slug} className="archive-card">
+            <article key={p.slug} className="archive-card" data-category={p.categories[0]}>
               {p.featuredOrder || p.caseStudy ? (
                 <Link
                   className="archive-cover"

@@ -11,7 +11,7 @@ export function SiteFooter() {
           <div>
             <h2 id="contact-title">
               Let’s <br />
-              talk
+              <span>talk</span>
             </h2>
             <p>{profile.availability}.</p>
             <div className="contact-links">

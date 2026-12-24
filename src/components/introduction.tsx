@@ -152,6 +152,7 @@ export function Introduction({
                 {"Hardik".split("").map((letter, i) => (
                   <span
                     aria-hidden="true"
+                    className={letter === "i" ? "identity-accent" : undefined}
                     key={letter}
                     style={{ animationDelay: 0.14 + i * 0.043 + "s" }}
                   >
@@ -165,9 +166,15 @@ export function Introduction({
               </p>
             </div>
             <div className="hero-facts">
-              <a href={asset("/work/")}>{projects} projects</a>
-              <a href="#projects">{studies} case studies</a>
-              <a href="#experience">{internships} internships</a>
+              <a href={asset("/work/")}>
+                <b>{projects}</b> projects
+              </a>
+              <a href="#projects">
+                <b>{studies}</b> case studies
+              </a>
+              <a href="#experience">
+                <b>{internships}</b> internships
+              </a>
             </div>
             <p className="hero-lead">
               <strong>

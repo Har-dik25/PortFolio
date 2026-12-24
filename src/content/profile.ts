@@ -18,11 +18,13 @@ export const profile = {
 export const resumes = [
   {
     title: "AI & ML Engineering",
+    category: "ai",
     details: "Applied machine learning, retrieval systems and API development.",
     href: "https://raw.githubusercontent.com/Har-dik25/Har-dik25/main/assets/Hardik_CV.pdf",
   },
   {
     title: "Data Analytics",
+    category: "data",
     details: "SQL, exploratory analysis, forecasting and dashboard development.",
     href: "https://raw.githubusercontent.com/Har-dik25/Har-dik25/main/assets/Hardik_CV_DA.pdf",
   },

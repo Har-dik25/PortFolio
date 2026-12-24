@@ -15,7 +15,7 @@ export default function Resume() {
       </header>
       <div className="resume-grid">
         {resumes.map((r) => (
-          <article key={r.href}>
+          <article key={r.href} data-category={r.category}>
             <FileText className="file-icon" />
             <h2>{r.title}</h2>
             <p>{r.details}</p>

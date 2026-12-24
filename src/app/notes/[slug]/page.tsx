@@ -34,7 +34,7 @@ export default async function Article(props: Props) {
   };
   const path = "/work/" + n.project + "/";
   return (
-    <article className="shell subpage reading">
+    <article className="shell subpage reading" data-category={project.categories[0]}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

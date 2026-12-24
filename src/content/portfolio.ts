@@ -1,6 +1,7 @@
 export const tracks = [
   {
     slug: "ai",
+    category: "ai",
     label: "AI & ML",
     title: "AI & ML engineering",
     summary:
@@ -13,6 +14,7 @@ export const tracks = [
   },
   {
     slug: "analytics",
+    category: "data",
     label: "Data analytics",
     title: "Data analytics",
     summary:
@@ -25,6 +27,7 @@ export const tracks = [
   },
   {
     slug: "engineering",
+    category: "systems",
     label: "Data engineering",
     title: "Data engineering",
     summary:

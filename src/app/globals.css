@@ -505,6 +505,12 @@ svg.lucide {
   gap: 22px;
   margin-top: 28px;
 }
+.profile-facts .kicker {
+  color: var(--teal);
+}
+.profile-facts #certifications .kicker {
+  color: var(--plum);
+}
 .profile-facts h3 {
   font-size: 18px;
   margin-top: 7px;
@@ -635,10 +641,9 @@ svg.lucide {
 .filter-list button {
   padding: 8px 13px;
 }
-.filter-list button[aria-pressed="true"] {
-  color: white;
-  background: var(--cta);
-  border-color: var(--cta);
+.search-input input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 .search-input {
   display: flex;
@@ -859,6 +864,10 @@ svg.lucide {
 }
 .resume-grid .primary-action {
   margin-top: 20px;
+}
+.resume-grid article[data-category] {
+  background: color-mix(in srgb, var(--tint) 74%, var(--panel));
+  border-color: color-mix(in srgb, var(--blue) 20%, transparent);
 }
 .file-icon {
   color: var(--blue);

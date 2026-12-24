@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { caseStudies } from "@/content/projects";
 import { notes } from "@/content/notes";
 
 export function NotesList({ compact = false }: { compact?: boolean }) {
@@ -7,7 +8,10 @@ export function NotesList({ compact = false }: { compact?: boolean }) {
   return (
     <ul className="notes-list">
       {(compact ? notes.slice(0, 3) : notes).map((note) => (
-        <li key={note.slug}>
+        <li
+          key={note.slug}
+          data-category={caseStudies.find((p) => p.slug === note.project)?.categories[0]}
+        >
           <Link href={"/notes/" + note.slug + "/"}>
             <span className="kicker">{note.topic}</span>
             <div>

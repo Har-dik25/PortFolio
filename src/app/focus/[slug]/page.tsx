@@ -28,7 +28,7 @@ export default async function Focus(props: Args) {
   return (
     <div className="shell subpage focus-page">
       <FocusLinks current={t.slug} />
-      <header className="page-intro">
+      <header className="page-intro" data-category={t.category}>
         <span className="eyebrow with-line">Hardik Choudhary · Selected work</span>
         <h1>{t.title}</h1>
         <p>{t.summary}</p>
@@ -53,7 +53,7 @@ export default async function Focus(props: Args) {
           const p = caseStudies.find((p) => p.slug === slug)!,
             note = notes.find((n) => n.project === slug)!;
           return (
-            <article key={slug} data-project={slug}>
+            <article key={slug} data-category={p.categories[0]}>
               <Link
                 aria-label={"Read the " + p.title + " case study"}
                 className="route-image"

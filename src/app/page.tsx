@@ -25,7 +25,11 @@ export const metadata = pageMeta(
 function SelectedProject({ project }: { project: Project }) {
   const detail = studies[project.slug]?.walkthrough;
   return (
-    <article className="project-card" data-project={project.slug}>
+    <article
+      className="project-card"
+      data-project={project.slug}
+      data-category={project.categories[0]}
+    >
       <h3>
         <Link prefetch={false} href={"/work/" + project.slug + "/"}>
           {project.title}
@@ -111,7 +115,7 @@ export default function Home() {
         </section>
         <HeroFigure />
         <section className="technical-links" data-reveal aria-label="Explore the engineering">
-          <Link prefetch={false} href="/playground/">
+          <Link prefetch={false} href="/playground/" data-category="ai">
             <CirclePlay />
             <div>
               <h2>AI Playground</h2>
@@ -119,7 +123,7 @@ export default function Home() {
             </div>
             <ArrowUpRight />
           </Link>
-          <Link prefetch={false} href="/dashboard/">
+          <Link prefetch={false} href="/dashboard/" data-category="systems">
             <FileText />
             <div>
               <h2>Engineering dashboard</h2>

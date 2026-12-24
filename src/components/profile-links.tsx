@@ -23,7 +23,7 @@ export function ProfileLinks({ showKaggle = false }: { showKaggle?: boolean }) {
 export function RecentStudies() {
   return (
     <section className="recent-studies" aria-label="Recent case studies">
-      <Link prefetch={false} href="/work/zippto-night-owl/#demo">
+      <Link prefetch={false} data-category="data" href="/work/zippto-night-owl/#demo">
         <span className="kicker">Data analytics · Zippto Night Owl</span>
         <h3>Did free delivery pay off?</h3>
         <p>
@@ -34,7 +34,7 @@ export function RecentStudies() {
           Explore all eight weeks <ArrowRight />
         </span>
       </Link>
-      <Link prefetch={false} href="/work/appointment-attendance/#demo">
+      <Link prefetch={false} data-category="ai" href="/work/appointment-attendance/#demo">
         <span className="kicker">Applied AI · Appointment attendance</span>
         <h3>How many flags were false alarms?</h3>
         <p>

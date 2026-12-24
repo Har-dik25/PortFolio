@@ -34,7 +34,7 @@ export function HeroFigure() {
   const current = points[index];
   const step = (delta: number) => setIndex((i) => (i + points.length + delta) % points.length);
   return (
-    <div className="featured-row">
+    <div className="featured-row" data-category={project.categories[0]}>
       <div className="featured-intro">
         <span className="kicker">Project spotlight</span>
         <div aria-live="polite" aria-atomic="true">

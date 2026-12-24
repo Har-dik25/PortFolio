@@ -22,7 +22,11 @@ export function ResearchCase({ project: p }: { project: Project }) {
   };
   const [path, label] = sources[p.slug];
   return (
-    <article className="shell subpage case-study" data-project={p.slug}>
+    <article
+      className="shell subpage case-study"
+      data-project={p.slug}
+      data-category={p.categories[0]}
+    >
       <ReadingProgress />
       <Link className="back-link" href="/work/">
         <ArrowLeft />

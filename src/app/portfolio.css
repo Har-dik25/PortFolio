@@ -72,23 +72,30 @@
 .hero-figure figcaption a {
   flex-shrink: 0;
 }
-[data-project="rural-healthcare"],
-[data-project="ocr-studio"] {
-  --blue: light-dark(#087059, #71dec1);
-  --tint: light-dark(#e2f4ee, #103b35);
-  --cta: light-dark(#08624e, #0a6956);
+/* Keep the project discipline consistent on lists, filters and detail pages. */
+:is(.archive-body, .route-grid article, .recent-studies a) .kicker {
+  color: var(--blue);
 }
-[data-project="samvidhan-ai"],
-[data-project="solar-forecasting"] {
-  --blue: light-dark(#924110, #ffc28c);
-  --tint: light-dark(#fbefdf, #422c1c);
-  --cta: light-dark(#924110, #934a1b);
+.archive-body .tech-list li {
+  background: var(--tint);
+  border-color: transparent;
+  color: var(--blue);
 }
-[data-project="medinote"],
-[data-project="fake-news-detection"] {
-  --blue: light-dark(#6440a9, #c8b6ff);
-  --tint: light-dark(#f0ebff, #30274b);
-  --cta: light-dark(#5b3aa0, #6946b4);
+.archive-card:is(:hover, :focus-within) {
+  border-color: var(--blue);
+}
+.route-grid article h2 a:hover {
+  color: var(--blue);
+}
+.filter-list button[data-category]:not([aria-pressed="true"]),
+.focus-links a[data-category]:not([aria-current]) {
+  background: var(--tint);
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 26%, transparent);
+}
+.filter-list button[data-category]:hover,
+.focus-links a[data-category]:hover {
+  border-color: var(--blue);
 }
 .work-tools,
 .skill-intro,
@@ -118,16 +125,22 @@
 .skills-browser [role="group"] {
   gap: 8px;
 }
+.focus-links a:not([data-category]),
+.filter-list button:not([data-category]) {
+  --blue: var(--ink);
+}
 .focus-links a:hover,
 .skills-browser button[aria-pressed]:hover {
   border-color: var(--control);
   color: var(--ink);
 }
 .focus-links a[aria-current],
+.filter-list button[aria-pressed="true"],
 .skills-browser button[aria-pressed="true"] {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
+  color: var(--panel);
+  background: var(--blue);
+  border-color: var(--blue);
+  font-weight: 650;
 }
 .share-tool {
   display: inline-flex;
@@ -370,8 +383,8 @@
 }
 .research-box .solar,
 .solar-legend {
-  --blue: light-dark(#194cc2, #93b9ff);
-  --secondary: light-dark(#a04314, #ffc07c);
+  --blue: var(--slate);
+  --secondary: var(--copper);
 }
 .solar-legend {
   display: flex;

@@ -144,7 +144,7 @@ export function Interview() {
           </button>
         </div>
       </div>
-      <section aria-live="polite" key={id} className="talk-slide" data-project={id}>
+      <section aria-live="polite" key={id} className="talk-slide" data-category={p.categories[0]}>
         <div>
           <span className="kicker">{f.role}</span>
           <h2>{p.title}</h2>

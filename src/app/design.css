@@ -1,18 +1,44 @@
-/* Neutral canvas with optional dark surfaces. */
+/* Midnight, slate, teal, plum and copper. Accent values adapt to each surface's color scheme. */
 :root {
   color-scheme: light;
-  --paper: light-dark(#f5f5f5, #101010);
-  --panel: light-dark(#fff, #1a1a1a);
-  --ink: light-dark(#101010, #fafafa);
-  --muted: light-dark(#585858, #bababa);
-  --blue: light-dark(#1c4397, #afcbff);
-  --line: light-dark(#dedede, #343434);
-  --surface: light-dark(#eaeaea, #262626);
-  --tint: light-dark(#e1eaff, #162845);
-  --control: light-dark(#8a8a8a, #818181);
-  --positive: light-dark(#13745b, #77dbc2);
-  --cta: light-dark(#111, #2a4e92);
-  --secondary: light-dark(#5d3888, #c6b1f4);
+  --midnight: #10263c;
+  --slate: light-dark(#355c89, #adcdf9);
+  --teal: light-dark(#14665f, #8bdfcc);
+  --plum: light-dark(#704d82, #d6b9eb);
+  --copper: light-dark(#914723, #f4bb91);
+
+  --paper: light-dark(#f2f4f6, #0c1b2b);
+  --panel: light-dark(#ffffff, #152a3e);
+  --ink: light-dark(var(--midnight), #eff5fc);
+  --muted: light-dark(#4b5f72, #b6c8d8);
+  --line: light-dark(#d4dee6, #324a60);
+  --surface: light-dark(#e6edf2, #20384e);
+  --control: light-dark(#778a9b, #809bb0);
+
+  --blue: var(--slate);
+  --tint: light-dark(#e4edf8, #213e5e);
+  --cta: #355c89;
+  --positive: var(--teal);
+  --secondary: var(--copper);
+}
+[data-category="ai"] {
+  --blue: var(--plum);
+  --tint: light-dark(#efe8f4, #352d46);
+  --cta: #704d82;
+}
+[data-category="data"] {
+  --blue: var(--teal);
+  --tint: light-dark(#deefea, #153e40);
+  --cta: #14665f;
+}
+[data-category="systems"] {
+  --blue: var(--slate);
+  --tint: light-dark(#e4edf8, #213e5e);
+  --cta: #355c89;
+}
+::selection {
+  background: var(--teal);
+  color: var(--paper);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -262,6 +288,9 @@ textarea {
   margin-top: 10px;
   max-width: 70ch;
   line-height: 1.65;
+}
+.notes-list .kicker {
+  color: var(--blue);
 }
 .notes-list svg {
   align-self: start;
